@@ -15,6 +15,7 @@ Canonical deduplication log. Before preparing each lesson, check this tracker an
 | 2026-11-27 | Software Engineering | API Evolution: Contracts, Compatibility, and Safe Deprecation | [Lesson](software-engineering/2026-11-27-api-evolution-contracts-compatibility.md) |
 | 2026-11-28 | LLD/HLD | Designing a Feature Flag Platform: Evaluation, Rollouts, and Safe Operations | [Lesson](system-design/2026-11-28-feature-flag-platform.md) |
 | 2026-11-29 | DBMS | Query Plans Under Pressure: Cardinality Estimation, Join Algorithms, and EXPLAIN ANALYZE | [Lesson](dbms/2026-11-29-query-plans-cardinality-join-algorithms.md) |
+| 2026-11-30 | ML/AI | Point-in-Time Features: Preventing Temporal Leakage and Training-Serving Skew | [Lesson](ml-ai/2026-11-30-point-in-time-features-training-serving-skew.md) |
 
 ## Weekly rotation
 - Monday — ML/AI
