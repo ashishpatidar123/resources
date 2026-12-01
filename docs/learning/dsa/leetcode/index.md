@@ -2,13 +2,13 @@
 
 Browse the problem statements and C++ submissions synced from my [Coding-Questions-Solutions repository](https://github.com/ashishpatidar123/Coding-Questions-Solutions).
 
-**271 problems synced**
+**274 problems synced**
 
 | Difficulty | Count |
 |---|---:|
 | [Easy](easy.md) | 81 |
-| [Medium](medium.md) | 163 |
-| [Hard](hard.md) | 27 |
+| [Medium](medium.md) | 165 |
+| [Hard](hard.md) | 28 |
 
 ## All Problems
 
@@ -108,6 +108,7 @@ Browse the problem statements and C++ submissions synced from my [Coding-Questio
 | Hard | [123. Best Time To Buy And Sell Stock Iii](problems/0123-best-time-to-buy-and-sell-stock-iii.md) |
 | Hard | [126. Word Ladder Ii](problems/0126-word-ladder-ii.md) |
 | Hard | [127. Word Ladder](problems/0127-word-ladder.md) |
+| Hard | [135. Candy](problems/0135-candy.md) |
 | Hard | [460. Lfu Cache](problems/0460-lfu-cache.md) |
 | Hard | [869. Similar String Groups](problems/0869-similar-string-groups.md) |
 | Hard | [877. Shortest Path Visiting All Nodes](problems/0877-shortest-path-visiting-all-nodes.md) |
@@ -137,6 +138,7 @@ Browse the problem statements and C++ submissions synced from my [Coding-Questio
 | Medium | [34. Find First And Last Position Of Element In Sorted Array](problems/0034-find-first-and-last-position-of-element-in-sorted-array.md) |
 | Medium | [39. Combination Sum](problems/0039-combination-sum.md) |
 | Medium | [40. Combination Sum Ii](problems/0040-combination-sum-ii.md) |
+| Medium | [45. Jump Game Ii](problems/0045-jump-game-ii.md) |
 | Medium | [46. Permutations](problems/0046-permutations.md) |
 | Medium | [47. Permutations Ii](problems/0047-permutations-ii.md) |
 | Medium | [48. Rotate Image](problems/0048-rotate-image.md) |
@@ -206,6 +208,7 @@ Browse the problem statements and C++ submissions synced from my [Coding-Questio
 | Medium | [436. Find Right Interval](problems/0436-find-right-interval.md) |
 | Medium | [438. Find All Anagrams In A String](problems/0438-find-all-anagrams-in-a-string.md) |
 | Medium | [450. Delete Node In A Bst](problems/0450-delete-node-in-a-bst.md) |
+| Medium | [452. Minimum Number Of Arrows To Burst Balloons](problems/0452-minimum-number-of-arrows-to-burst-balloons.md) |
 | Medium | [477. Total Hamming Distance](problems/0477-total-hamming-distance.md) |
 | Medium | [494. Target Sum](problems/0494-target-sum.md) |
 | Medium | [503. Next Greater Element Ii](problems/0503-next-greater-element-ii.md) |

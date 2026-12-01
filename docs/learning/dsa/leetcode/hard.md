@@ -1,6 +1,6 @@
 # Hard Problems
 
-**Total: 27 problems**
+**Total: 28 problems**
 
 | Problem |
 |---|
@@ -17,6 +17,7 @@
 | [123. Best Time To Buy And Sell Stock Iii](problems/0123-best-time-to-buy-and-sell-stock-iii.md) |
 | [126. Word Ladder Ii](problems/0126-word-ladder-ii.md) |
 | [127. Word Ladder](problems/0127-word-ladder.md) |
+| [135. Candy](problems/0135-candy.md) |
 | [460. Lfu Cache](problems/0460-lfu-cache.md) |
 | [869. Similar String Groups](problems/0869-similar-string-groups.md) |
 | [877. Shortest Path Visiting All Nodes](problems/0877-shortest-path-visiting-all-nodes.md) |

@@ -5,6 +5,11 @@
 
 ## Problem
 
+# Trapping Rain Water
+
+### Difficulty: Hard
+### Topics: Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack
+
 <p>Given <code>n</code> non-negative integers representing an elevation map where the width of each bar is <code>1</code>, compute how much water it can trap after raining.</p>
 
 <p>&nbsp;</p>
@@ -69,6 +74,42 @@ public:
             sum += water;
         }
         return sum;
+    }
+};
+```
+
+### `solution_2206588338.cpp`
+
+[View source on GitHub](https://github.com/ashishpatidar123/Coding-Questions-Solutions/tree/main/my-solutions/Hard/0042-trapping-rain-water/solution_2206588338.cpp)
+
+```cpp
+class Solution {
+public:
+    int trap(vector<int>& height) {
+
+        int n = height.size();
+        int left = 0;
+        int right = n-1;
+
+        int leftMax = 0;
+        int rightMax = 0;
+        int total = 0;
+
+        while(left <= right){
+            if(leftMax < rightMax){
+                leftMax = max(leftMax, height[left]);
+                total += leftMax - height[left];
+                left++;
+            }
+            else{
+                rightMax = max(rightMax, height[right]);
+                total += rightMax - height[right];
+                right--;
+            }
+        }
+
+        return total;
+        
     }
 };
 ```

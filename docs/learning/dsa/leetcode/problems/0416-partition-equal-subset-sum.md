@@ -5,6 +5,11 @@
 
 ## Problem
 
+# Partition Equal Subset Sum
+
+### Difficulty: Medium
+### Topics: Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack
+
 <p>Given an integer array <code>nums</code>, return <code>true</code> <em>if you can partition the array into two subsets such that the sum of the elements in both subsets is equal or </em><code>false</code><em> otherwise</em>.</p>
 
 <p>&nbsp;</p>
@@ -84,6 +89,37 @@ public:
             return true;
         }
         return false;
+    }
+};
+```
+
+### `solution_2206731557.cpp`
+
+[View source on GitHub](https://github.com/ashishpatidar123/Coding-Questions-Solutions/tree/main/my-solutions/Medium/0416-partition-equal-subset-sum/solution_2206731557.cpp)
+
+```cpp
+class Solution {
+public:
+    bool canPartition(vector<int>& nums) {
+
+        int n = nums.size();
+        int total = 0;
+        for(int i=0; i<n; i++){
+            total+=nums[i];
+        }
+        if(total%2 !=0) return false;
+        
+        int sum = total/2;
+        vector<bool>dp(sum+1,false);
+        dp[0]=true;
+
+        for(int i=0; i<n; i++){
+            for(int j=sum; j>=nums[i]; j--){
+                dp[j] = dp[j] || dp[j - nums[i]];
+            }
+        }
+
+        return dp[sum];
     }
 };
 ```

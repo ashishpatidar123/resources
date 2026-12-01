@@ -1,6 +1,6 @@
 # Medium Problems
 
-**Total: 163 problems**
+**Total: 165 problems**
 
 | Problem |
 |---|
@@ -19,6 +19,7 @@
 | [34. Find First And Last Position Of Element In Sorted Array](problems/0034-find-first-and-last-position-of-element-in-sorted-array.md) |
 | [39. Combination Sum](problems/0039-combination-sum.md) |
 | [40. Combination Sum Ii](problems/0040-combination-sum-ii.md) |
+| [45. Jump Game Ii](problems/0045-jump-game-ii.md) |
 | [46. Permutations](problems/0046-permutations.md) |
 | [47. Permutations Ii](problems/0047-permutations-ii.md) |
 | [48. Rotate Image](problems/0048-rotate-image.md) |
@@ -88,6 +89,7 @@
 | [436. Find Right Interval](problems/0436-find-right-interval.md) |
 | [438. Find All Anagrams In A String](problems/0438-find-all-anagrams-in-a-string.md) |
 | [450. Delete Node In A Bst](problems/0450-delete-node-in-a-bst.md) |
+| [452. Minimum Number Of Arrows To Burst Balloons](problems/0452-minimum-number-of-arrows-to-burst-balloons.md) |
 | [477. Total Hamming Distance](problems/0477-total-hamming-distance.md) |
 | [494. Target Sum](problems/0494-target-sum.md) |
 | [503. Next Greater Element Ii](problems/0503-next-greater-element-ii.md) |
