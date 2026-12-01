@@ -17,6 +17,8 @@ Canonical deduplication log. Before preparing each lesson, check this tracker an
 | 2026-11-29 | DBMS | Query Plans Under Pressure: Cardinality Estimation, Join Algorithms, and EXPLAIN ANALYZE | [Lesson](dbms/2026-11-29-query-plans-cardinality-join-algorithms.md) |
 | 2026-11-30 | ML/AI | Point-in-Time Features: Preventing Temporal Leakage and Training-Serving Skew | [Lesson](ml-ai/2026-11-30-point-in-time-features-training-serving-skew.md) |
 
+| 2026-12-01 | DSA | Sack (DSU on Tree): Subtree Frequency Queries in O(n log n) | [Lesson](dsa/2026-12-01-sack-dsu-on-tree-subtree-frequency-queries.md) |
+
 ## Weekly rotation
 - Monday — ML/AI
 - Tuesday — DSA
