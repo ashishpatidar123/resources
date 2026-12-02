@@ -18,6 +18,7 @@ Canonical deduplication log. Before preparing each lesson, check this tracker an
 | 2026-11-30 | ML/AI | Point-in-Time Features: Preventing Temporal Leakage and Training-Serving Skew | [Lesson](ml-ai/2026-11-30-point-in-time-features-training-serving-skew.md) |
 
 | 2026-12-01 | DSA | Sack (DSU on Tree): Subtree Frequency Queries in O(n log n) | [Lesson](dsa/2026-12-01-sack-dsu-on-tree-subtree-frequency-queries.md) |
+| 2026-12-02 | Distributed Systems | Transactional Outbox and CDC: Reliable Event Publication Without Dual Writes | [Lesson](distributed-systems/2026-12-02-transactional-outbox-cdc-reliable-events.md) |
 
 ## Weekly rotation
 - Monday — ML/AI
