@@ -20,6 +20,7 @@ Canonical deduplication log. Before preparing each lesson, check this tracker an
 | 2026-12-01 | DSA | Sack (DSU on Tree): Subtree Frequency Queries in O(n log n) | [Lesson](dsa/2026-12-01-sack-dsu-on-tree-subtree-frequency-queries.md) |
 | 2026-12-02 | Distributed Systems | Transactional Outbox and CDC: Reliable Event Publication Without Dual Writes | [Lesson](distributed-systems/2026-12-02-transactional-outbox-cdc-reliable-events.md) |
 | 2026-12-03 | OS & Networking | TCP Flow Control, Zero Windows, and Application Backpressure | [Lesson](os-networking/2026-12-03-tcp-flow-control-zero-window-backpressure.md) |
+| 2026-12-04 | Software Engineering | Property-Based Testing: Generators, Invariants, and Shrinking | [Lesson](software-engineering/2026-12-04-property-based-testing-generators-invariants-shrinking.md) |
 
 ## Weekly rotation
 - Monday — ML/AI
