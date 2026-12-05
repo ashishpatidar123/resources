@@ -1,0 +1,1869 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Property-Based Testing: Generators, Invariants, and Shrinking - Resources</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#property-based-testing-generators-invariants-and-shrinking" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Resources" class="md-header__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Resources
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Property-Based Testing: Generators, Invariants, and Shrinking
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Resources" class="md-nav__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Resources
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Writing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/beyond-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DSA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/graph-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/rerooting-dp-on-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rerooting DP on Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/practice-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Practice Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode Solutions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LeetCode Solutions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/easy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Easy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/medium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Medium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DBMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/multi-level-indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Level Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/lsm-trees-vs-b-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B+ Trees vs LSM Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/mvcc-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/mvcc-and-snapshot-isolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC and Snapshot Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/postgresql-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/consistent-hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/distributed-rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Rate Limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/transactional-outbox-and-dual-write/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Consistency Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/message-broker-hardware-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Broker Hardware Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS & Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS & Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/hardware-mechanical-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Mechanical Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/lock-free-concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lock-Free Concurrency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/2026-11-26-tcp-listen-backlog-syn-queue-accept-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP Listen Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/system-design-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/requirements-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML & AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML & AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-ai/probability-calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topic-tracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic Tracker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-property-based-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why property-based testing?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-foundations-what-counts-as-a-property" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Foundations: what counts as a property?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-generators-explore-the-input-domain-deliberately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generators: explore the input domain deliberately
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Generators: explore the input domain deliberately">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-with-hypothesis-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example with Hypothesis (Python)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-shrinking-turn-a-failure-into-an-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Shrinking: turn a failure into an explanation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-worked-example-finding-a-broken-interval-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Worked example: finding a broken interval merge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-stateful-and-model-based-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Stateful and model-based testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-real-engineering-scenario-validating-a-payment-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Real engineering scenario: validating a payment ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-operational-practices-and-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Operational practices and reproducibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-trade-offs-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Trade-offs and limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-common-pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Common pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Exercises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="property-based-testing-generators-invariants-and-shrinking">Property-Based Testing: Generators, Invariants, and Shrinking</h1>
+<p><strong>Date:</strong> 2026-12-04<br />
+<strong>Domain:</strong> Software Engineering<br />
+<strong>Level:</strong> Intermediate to Advanced<br />
+<strong>Prerequisites:</strong> Unit testing, functions and data structures, basic Python or another mainstream language</p>
+<h2 id="1-why-property-based-testing">1. Why property-based testing?</h2>
+<p>Example-based tests assert that a particular input produces a particular output. They are indispensable, but the test author must anticipate every important boundary, combination, and malformed input.</p>
+<p>Property-based testing (PBT) changes the unit of specification: describe a rule that should hold for a broad class of inputs, then let a generator explore that class. When the rule fails, the framework attempts to shrink the failing input into a smaller counterexample.</p>
+<p>PBT is not a proof that a property holds for all possible inputs. It is systematic randomized testing guided by a specification. Its value comes from combining:
+- <strong>A meaningful property:</strong> a precise invariant or relation between operations.
+- <strong>A useful generator:</strong> inputs distributed across normal, boundary, and unusual cases.
+- <strong>A shrinker:</strong> reduction toward a comprehensible failing example.
+- <strong>Reproducibility:</strong> recorded seeds/examples and a way to promote failures into permanent regression tests.</p>
+<p>It complements, rather than replaces, example-based tests, integration tests, fuzzing, and formal verification.</p>
+<h2 id="2-foundations-what-counts-as-a-property">2. Foundations: what counts as a property?</h2>
+<p>A property is a statement expected to hold for every input in a specified domain. The domain matters: a parser property may apply only to valid UTF-8 strings; a transfer operation may require non-negative amounts and sufficient balance.</p>
+<p>Common property patterns:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Invariant</td>
+<td>Sorting preserves the multiset and length of a collection</td>
+</tr>
+<tr>
+<td>Round trip</td>
+<td>decode(encode(x)) = x for supported values</td>
+</tr>
+<tr>
+<td>Idempotence</td>
+<td>normalize(normalize(x)) = normalize(x)</td>
+</tr>
+<tr>
+<td>Metamorphic relation</td>
+<td>Scaling all coordinates by k scales a distance by</td>
+</tr>
+<tr>
+<td>Differential</td>
+<td>Optimized implementation agrees with a simple reference model</td>
+</tr>
+<tr>
+<td>State-machine invariant</td>
+<td>A queue's size equals successful pushes minus successful pops</td>
+</tr>
+</tbody>
+</table>
+<p>A weak property can pass while the implementation is wrong. For sorting, checking only that output is ordered is insufficient: an implementation returning an empty list would pass. Also assert preservation of elements.</p>
+<p>A useful review question is: <strong>If I replaced the implementation with a trivial or obviously wrong function, could this property still pass?</strong> If yes, strengthen the property.</p>
+<h2 id="3-generators-explore-the-input-domain-deliberately">3. Generators: explore the input domain deliberately</h2>
+<p>A generator is not just a source of random values. It encodes the legal input space and influences which bugs are likely to be observed.</p>
+<p>For a collection-processing function, consider:
+- Empty and singleton collections.
+- Duplicate-heavy and already sorted data.
+- Reverse-sorted data.
+- Values at numeric boundaries.
+- Skewed distributions and very large sizes.
+- Structured values with relationships between fields.</p>
+<p>Uniform random data is often a poor model of production data. For example, uniformly random account balances may rarely generate the exact boundary where a fee equals the balance. Use weighted generation or explicit boundary examples.</p>
+<p>Avoid excessive filtering (generating arbitrary values and rejecting most of them). It wastes test cases and can make coverage unpredictable. Prefer constructing valid values directly. For dependent fields, use a composite generator that chooses a valid base value and derives the dependent values from it.</p>
+<h3 id="example-with-hypothesis-python">Example with Hypothesis (Python)</h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hypothesis</span><span class="w"> </span><span class="kn">import</span> <span class="n">given</span><span class="p">,</span> <span class="n">strategies</span> <span class="k">as</span> <span class="n">st</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_path</span><span class="p">(</span><span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">part</span> <span class="o">==</span> <span class="s2">""</span> <span class="ow">or</span> <span class="n">part</span> <span class="o">==</span> <span class="s2">"."</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">part</span> <span class="o">==</span> <span class="s2">".."</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">out</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="nd">@given</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">lists</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">text</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="s2">"/"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">s</span><span class="p">)))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_normalization_is_idempotent</span><span class="p">(</span><span class="n">parts</span><span class="p">):</span>
+    <span class="n">once</span> <span class="o">=</span> <span class="n">normalize_path</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">normalize_path</span><span class="p">(</span><span class="n">once</span><span class="p">)</span> <span class="o">==</span> <span class="n">once</span>
+</code></pre></div>
+<p>This is a useful start, but the generator and specification must agree on semantics. If <code>..</code> is meaningful, it should be generated deliberately; the filter above only excludes slash-containing components. A separate property can check that output contains neither empty nor dot components. For path handling, platform-specific separators and absolute-path semantics require additional domain modeling.</p>
+<h2 id="4-shrinking-turn-a-failure-into-an-explanation">4. Shrinking: turn a failure into an explanation</h2>
+<p>A generated failure may contain hundreds of fields or a long operation sequence. Shrinking repeatedly tries simpler candidates while preserving the failure.</p>
+<p>Typical reductions include:
+1. Remove chunks or elements from a collection.
+2. Replace numbers with simpler values such as zero or values closer to a boundary.
+3. Simplify strings.
+4. Reduce nested structures.
+5. Shorten a sequence of stateful operations.</p>
+<p>The result is usually a <strong>locally minimal</strong> counterexample under the framework's shrink strategy, not necessarily the globally smallest mathematical input.</p>
+<p>A shrinker must preserve the input's validity. If a test case represents a bank transfer with source and destination accounts, deleting the source account may produce an invalid case that never reaches the behavior under test. Construct shrinkable domain objects so reductions retain important invariants.</p>
+<p>Shrinking is also diagnostic: if a failure shrinks to a two-element list, the bug may be in a pairwise interaction; if it shrinks to a boundary value, suspect overflow or off-by-one logic.</p>
+<h2 id="5-worked-example-finding-a-broken-interval-merge">5. Worked example: finding a broken interval merge</h2>
+<p>Suppose an interval-merging implementation sorts intervals by start, then merges overlaps. A subtle bug uses <code>next.start &lt;= current.end</code> when the domain defines closed intervals but forgets to update the end with the maximum endpoint.</p>
+<p>A strong property compares the implementation to a deliberately simple reference model and checks structural invariants.</p>
+<p>For closed intervals, two intervals overlap when <code>a.start &lt;= b.end &amp;&amp; b.start &lt;= a.end</code>. A reference implementation can repeatedly merge any overlapping pair until no pair remains, then sort the result. It is slower (potentially quadratic or worse), but simple enough to serve as an oracle for small generated inputs.</p>
+<p>Useful properties:
+- Output intervals are sorted by start.
+- No two output intervals overlap.
+- Every input point is covered by the output union.
+- The output union equals the input union (differential check against the reference model).</p>
+<p>A generator should create valid intervals with <code>start &lt;= end</code>, while biasing toward equal endpoints, nested intervals, duplicates, negative coordinates, and disjoint ranges.</p>
+<p>Example counterexample after shrinking:</p>
+<div class="highlight"><pre><span></span><code>Input:  [1, 5], [2, 3]
+Expected: [1, 5]
+Actual:   [1, 3]
+</code></pre></div>
+<p>The minimal case makes the defect obvious: the merge step replaced the current end with the smaller end instead of <code>max(current.end, next.end)</code>.</p>
+<h2 id="6-stateful-and-model-based-testing">6. Stateful and model-based testing</h2>
+<p>Many important bugs appear only after a sequence of operations. A cache, queue, order service, or account ledger has behavior that depends on history.</p>
+<p>Model-based testing maintains:
+- A <strong>system under test</strong> (the real implementation).
+- A <strong>reference model</strong> (a small, obviously correct representation).
+- A generated sequence of commands.
+- Invariants checked after every command.</p>
+<p>For an LRU cache, generate operations such as <code>put(key, value)</code>, <code>get(key)</code>, and <code>erase(key)</code>. The model can use a simple list to track recency. After each operation, compare returned values and observable contents. The production cache may use a hash map plus doubly linked list; the model prioritizes clarity over speed.</p>
+<p>Stateful shrinkers should remove operations and simplify arguments while retaining a valid command sequence. A useful failing sequence might shrink from 80 operations to: <code>put(A,1), put(B,2), get(A), put(C,3), get(B)</code>—enough to reveal incorrect eviction order at capacity two.</p>
+<h2 id="7-real-engineering-scenario-validating-a-payment-ledger">7. Real engineering scenario: validating a payment ledger</h2>
+<p>Imagine a ledger service that supports credits, debits, and transfers. A few hand-written tests may miss combinations such as repeated transfers, zero-value operations, concurrent updates, or retries after timeouts.</p>
+<p>Define a reference model with integer minor units (paise/cents), and generate valid sequences:
+- Credit an account.
+- Debit only when sufficient funds exist.
+- Transfer between distinct accounts.
+- Retry an operation using the same idempotency key.</p>
+<p>After every command, assert:
+1. Total funds are conserved for transfers.
+2. No account balance becomes negative if overdrafts are forbidden.
+3. Repeating the same idempotency key does not apply the mutation twice.
+4. The ledger's recorded entries reconcile with account balances.</p>
+<p>Keep concurrency and database durability as separate test dimensions: a single-threaded model does not prove transaction isolation. Combine PBT with integration tests that inject retries, transaction aborts, and concurrent requests against the real database.</p>
+<h2 id="8-operational-practices-and-reproducibility">8. Operational practices and reproducibility</h2>
+<ul>
+<li>Record the seed, framework version, failing example, and relevant configuration.</li>
+<li>Preserve every discovered bug as a deterministic regression test.</li>
+<li>Run a bounded fast profile on each pull request and a larger profile nightly.</li>
+<li>Track which input classes were actually exercised; a high example count is not evidence of good coverage.</li>
+<li>Keep generated tests deterministic where possible, especially in CI.</li>
+<li>Use timeouts and resource limits for recursive or adversarial inputs.</li>
+<li>Separate invalid-input behavior from valid-domain properties. Both matter, but they are different contracts.</li>
+</ul>
+<p>When a failure occurs, first reproduce it exactly. Then inspect the shrunk example, identify the violated invariant, fix the defect, and add a focused regression test. Do not merely increase the number of generated examples until the failure disappears.</p>
+<h2 id="9-trade-offs-and-limitations">9. Trade-offs and limitations</h2>
+<p><strong>Strengths</strong>
+- Finds combinations humans do not think to enumerate.
+- Exercises boundary cases and algebraic laws at scale.
+- Shrinking often produces unusually actionable bug reports.
+- Model-based testing is powerful for stateful APIs and data structures.</p>
+<p><strong>Costs</strong>
+- Writing a good property can be harder than writing examples.
+- Poor generators produce many irrelevant or invalid cases.
+- Stateful models require maintenance and can accidentally duplicate implementation logic.
+- Randomized tests can increase CI time and expose nondeterminism.
+- A passing run samples the domain; it does not prove correctness.</p>
+<p>PBT is especially effective for parsers, serializers, numeric algorithms, collections, protocol encoders, validators, and stateful components with a clear model. It is less directly useful for testing subjective UI behavior or external side effects unless those are abstracted behind deterministic models.</p>
+<h2 id="10-common-pitfalls">10. Common pitfalls</h2>
+<ol>
+<li><strong>Tautological properties:</strong> asserting the implementation's own output against itself.</li>
+<li><strong>Incomplete invariants:</strong> sortedness without element preservation.</li>
+<li><strong>Biased generators:</strong> only generating easy, uniform, or small values.</li>
+<li><strong>Over-filtering:</strong> discarding most generated values rather than constructing valid ones.</li>
+<li><strong>Invalid shrinking:</strong> reducing a structured case into a meaningless input.</li>
+<li><strong>Unreproducible failures:</strong> not preserving seeds or minimized examples.</li>
+<li><strong>Ignoring state:</strong> testing each command independently when bugs depend on operation history.</li>
+<li><strong>Confusing PBT with fuzzing:</strong> coverage-guided fuzzing often searches for crashes and memory errors; PBT checks semantic properties. They complement each other.</li>
+</ol>
+<h2 id="11-interview-questions">11. Interview questions</h2>
+<ol>
+<li>How does property-based testing differ from example-based testing and fuzz testing?</li>
+<li>What makes a property strong enough to catch a real defect?</li>
+<li>Why are generators part of the test specification?</li>
+<li>What is shrinking, and why might a shrunk result not be globally minimal?</li>
+<li>How would you test a serializer without hard-coding expected output for every input?</li>
+<li>How would you test an LRU cache using a reference model?</li>
+<li>How do you make randomized failures reproducible in CI?</li>
+<li>What are the risks of using the same algorithm in both the implementation and reference model?</li>
+<li>How would you test idempotency in a payment API?</li>
+<li>When would you prefer fuzzing, model checking, or formal verification?</li>
+</ol>
+<h2 id="12-exercises">12. Exercises</h2>
+<p><strong>Exercise A — Serializer:</strong> Define properties for a JSON-like serializer/parser pair. Include round-trip preservation, deterministic encoding, and malformed-input behavior. Ensure the generator covers nested values, escaping, Unicode, and numeric boundaries.</p>
+<p><strong>Exercise B — LRU cache:</strong> Implement a simple list-based model and generate command sequences against a hash-map/list implementation. Check capacity, recency, returned values, and eviction behavior after every command.</p>
+<p><strong>Exercise C — Ledger:</strong> Generate valid credit/debit/transfer operations and verify conservation, non-negative balances, and idempotency. Then extend the integration test to inject retries and transaction failures.</p>
+<p><strong>Exercise D — Shrinker design:</strong> Define a shrink strategy for a sequence of queue operations. Explain how it preserves command validity while removing irrelevant history.</p>
+<h2 id="13-references">13. References</h2>
+<ol>
+<li><a href="https://hypothesis.readthedocs.io/en/latest/quickstart.html">Hypothesis documentation — Writing tests</a> — practical Python API and strategies.</li>
+<li><a href="https://hypothesis.readthedocs.io/en/latest/stateful.html">Hypothesis — Stateful testing</a> — rule-based state machines and invariants.</li>
+<li><a href="https://hypothesis.works/articles/integrated-shrinking/">Integrated shrinking (Hypothesis engineering article)</a> — why generator-aware shrinking matters.</li>
+<li><a href="https://cseweb.ucsd.edu/classes/wi15/cse230-a/lectures/lec-quickcheck.html">QuickCheck: Type-directed Property Testing (UCSD lecture)</a> — properties, generators, and shrinking fundamentals.</li>
+<li><a href="https://www.youtube.com/watch?v=YwYIDpze52s">Introduction to Property-Based Testing — PyCon US (Zac Hatfield-Dodds and Ryan Soklaski)</a> — practical Hypothesis walkthrough.</li>
+<li><a href="https://www.dcc.fc.up.pt/~pbv/aulas/tapf/handouts/quickcheck.html">Property Testing using QuickCheck</a> — examples of generators and shrinking.</li>
+</ol>
+<hr />
+<p><strong>Key takeaway:</strong> The quality of property-based testing depends less on how many random inputs are generated and more on whether the properties capture the contract, the generators explore meaningful cases, and failures shrink into reproducible explanations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

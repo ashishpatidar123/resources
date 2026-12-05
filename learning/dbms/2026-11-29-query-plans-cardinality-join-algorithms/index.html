@@ -1,0 +1,2144 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Query Plans Under Pressure: Cardinality Estimation, Join Algorithms, and EXPLAIN ANALYZE - Resources</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#query-plans-under-pressure-cardinality-estimation-join-algorithms-and-explain-analyze" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Resources" class="md-header__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Resources
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Query Plans Under Pressure: Cardinality Estimation, Join Algorithms, and EXPLAIN ANALYZE
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Resources" class="md-nav__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Resources
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Writing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/beyond-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DSA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/graph-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/rerooting-dp-on-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rerooting DP on Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/practice-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Practice Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode Solutions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LeetCode Solutions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/easy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Easy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/medium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Medium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DBMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-level-indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Level Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lsm-trees-vs-b-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B+ Trees vs LSM Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvcc-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvcc-and-snapshot-isolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC and Snapshot Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../postgresql-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/consistent-hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/distributed-rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Rate Limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/transactional-outbox-and-dual-write/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Consistency Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/message-broker-hardware-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Broker Hardware Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS & Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS & Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/hardware-mechanical-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Mechanical Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/lock-free-concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lock-Free Concurrency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/2026-11-26-tcp-listen-backlog-syn-queue-accept-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP Listen Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/system-design-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/requirements-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML & AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML & AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-ai/probability-calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topic-tracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic Tracker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-query-plans-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why query plans matter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-from-sql-to-a-physical-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. From SQL to a physical plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cardinality-the-optimizers-most-consequential-estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cardinality: the optimizer's most consequential estimate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Cardinality: the optimizer&#39;s most consequential estimate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-estimates-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where estimates come from
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-independence-trap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The independence trap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-three-major-join-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The three major join algorithms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The three major join algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-nested-loop-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Nested-loop join
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-hash-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Hash join
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-merge-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Merge join
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-join-order-why-the-intermediate-result-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Join order: why the intermediate result matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reading-an-explain-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Reading an EXPLAIN plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-worked-example-find-the-estimate-that-breaks-the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Worked example: find the estimate that breaks the plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-a-practical-performance-debugging-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. A practical performance-debugging workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. A practical performance-debugging workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-reproduce-and-measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Reproduce and measure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-obtain-the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Obtain the plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-locate-the-first-major-estimate-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Locate the first major estimate error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-identify-the-physical-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Identify the physical cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-change-one-thing-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Change one thing at a time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-verify-under-representative-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Verify under representative conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-indexes-and-join-algorithms-are-connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Indexes and join algorithms are connected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-trade-offs-and-limitations-of-cost-based-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Trade-offs and limitations of cost-based optimization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="query-plans-under-pressure-cardinality-estimation-join-algorithms-and-explain-analyze">Query Plans Under Pressure: Cardinality Estimation, Join Algorithms, and EXPLAIN ANALYZE</h1>
+<p><strong>Domain:</strong> DBMS · <strong>Level:</strong> Intermediate–Advanced · <strong>Date:</strong> 2026-11-29</p>
+<h2 id="1-why-query-plans-matter">1. Why query plans matter</h2>
+<p>SQL describes <em>what</em> result you want, not the order or algorithm the database must use to produce it. For a query involving filters, joins, sorting, and aggregation, many execution strategies are semantically equivalent but have radically different costs.</p>
+<p>A database optimizer estimates the cost of candidate plans using table/index statistics, available access paths, CPU and I/O cost parameters, and assumptions about the data. It selects a plan it expects to be cheap. The optimizer is not omniscient: bad estimates can make it choose a disastrous plan.</p>
+<p>The practical skill is not “force an index.” It is:</p>
+<ol>
+<li>Read the execution plan as a tree.</li>
+<li>Find where estimated cardinality diverges from actual cardinality.</li>
+<li>Understand which algorithm and data access pattern that node uses.</li>
+<li>Identify the upstream reason for the error.</li>
+<li>Make a targeted change, then measure again.</li>
+</ol>
+<h2 id="2-from-sql-to-a-physical-plan">2. From SQL to a physical plan</h2>
+<p>A simplified query-processing pipeline is:</p>
+<div class="highlight"><pre><span></span><code>SQL
+  -&gt; Parse / validate
+  -&gt; Rewrite (views, rules, simplifications)
+  -&gt; Logical query representation
+  -&gt; Optimizer: access paths + join order + algorithms
+  -&gt; Physical plan (operator tree)
+  -&gt; Executor
+</code></pre></div>
+<p>The optimizer may consider:</p>
+<ul>
+<li><strong>Access paths:</strong> sequential scan, index scan, bitmap scan, partition pruning.</li>
+<li><strong>Predicate placement:</strong> push filters as close to the data source as semantics permit.</li>
+<li><strong>Join order:</strong> join A to B first, or B to C first, etc.</li>
+<li><strong>Join algorithms:</strong> nested loop, hash join, merge join.</li>
+<li><strong>Other operators:</strong> sort, aggregate, materialize, limit, and so on.</li>
+</ul>
+<p>A plan is a tree of operators. Leaves generally read data; parent operators consume their children and produce rows.</p>
+<h2 id="3-cardinality-the-optimizers-most-consequential-estimate">3. Cardinality: the optimizer's most consequential estimate</h2>
+<p><strong>Cardinality</strong> is the number of rows produced by a relation or operator. <strong>Selectivity</strong> is the fraction of rows expected to satisfy a predicate.</p>
+<p>For a table with N rows and a predicate with selectivity s:</p>
+<div class="arithmatex">\[
+\hat{R}=N \times s
+\]</div>
+<p>If a table has 10 million rows and a predicate is believed to match 0.2%:</p>
+<div class="arithmatex">\[
+10{,}000{,}000 \times 0.002 = 20{,}000
+\]</div>
+<p>The optimizer estimates cardinality at each stage—not only at the final result. That influences whether it chooses an index, how it orders joins, which side of a hash join to build, and whether sorting or materializing is worthwhile.</p>
+<h3 id="where-estimates-come-from">Where estimates come from</h3>
+<p>Engines collect approximate statistics such as:</p>
+<ul>
+<li>row and page counts;</li>
+<li>distinct-value counts;</li>
+<li>null fraction;</li>
+<li>most-common values and frequencies;</li>
+<li>histograms for ranges;</li>
+<li>correlation and, in some engines, multi-column statistics.</li>
+</ul>
+<p>Statistics are sampled and can be stale. Real data may be skewed, correlated, or change quickly.</p>
+<h3 id="the-independence-trap">The independence trap</h3>
+<p>A simple estimator may assume two predicates are independent:</p>
+<div class="arithmatex">\[
+P(A \land B) \approx P(A)P(B)
+\]</div>
+<p>Suppose 10% of all orders are refunded, and 20% are mobile. Under independence, 2% match both. But if refunds are disproportionately mobile orders, the real fraction might be 8%.</p>
+<p>That four-fold error flows into later joins and aggregates. When the optimizer repeatedly underestimates intermediate rows, it may select a plan whose memory or repeated-work assumptions are badly wrong.</p>
+<p>PostgreSQL supports extended statistics (e.g. multivariate most-common values, dependencies, and distinct counts) for some same-table correlations. These statistics help, but they do not solve every cross-table join estimation problem.</p>
+<h2 id="4-the-three-major-join-algorithms">4. The three major join algorithms</h2>
+<p>Consider an equi-join:</p>
+<p><code>SELECT ... FROM A JOIN B ON A.key = B.key</code></p>
+<h3 id="41-nested-loop-join">4.1 Nested-loop join</h3>
+<p>For each row in the outer input, search the inner input for matching rows.</p>
+<div class="highlight"><pre><span></span><code>for each row a in outer:
+    for each row b in inner (or index lookup by a.key):
+        if a.key == b.key:
+            emit (a, b)
+</code></pre></div>
+<p><strong>Cost intuition:</strong></p>
+<ul>
+<li>Without an index or reusable inner structure: roughly O(|A| × |B|).</li>
+<li>With an index on the inner join key: approximately |A| index probes plus matching-row retrievals; often attractive when the outer input is small.</li>
+</ul>
+<p><strong>Best fit:</strong> a small outer relation, highly selective filter, or efficient index lookup on the inner side. It can also be effective when a LIMIT allows early termination.</p>
+<p><strong>Danger:</strong> a planner expects 50 outer rows, but there are really 500,000. A repeated inner lookup can explode.</p>
+<h3 id="42-hash-join">4.2 Hash join</h3>
+<p>For an equi-join, build a hash table from one input, then probe it with the other.</p>
+<div class="highlight"><pre><span></span><code>build:
+    for each row b in build_input:
+        hash_table[hash(b.key)].append(b)
+
+probe:
+    for each row a in probe_input:
+        candidates = hash_table[hash(a.key)]
+        compare keys to handle collisions
+        emit matching pairs
+</code></pre></div>
+<p>Expected work is often near O(|A|+|B|), plus the cost of outputting matches. It requires memory for the hash table. If it does not fit, the engine may partition/spill data to disk, increasing I/O and latency.</p>
+<p><strong>Best fit:</strong> large inputs with equi-join conditions, especially when one side can be filtered down enough to build an efficient hash table.</p>
+<p><strong>Danger:</strong> choosing a large build side, poor memory estimates, skewed keys, or spilling. A hash join is not “always faster”; its build cost and memory budget matter.</p>
+<h3 id="43-merge-join">4.3 Merge join</h3>
+<p>Both inputs must be ordered by the join key. The executor advances through the sorted inputs, matching equal-key groups.</p>
+<div class="highlight"><pre><span></span><code>while both inputs have rows:
+    if A.key &lt; B.key: advance A
+    else if A.key &gt; B.key: advance B
+    else:
+        emit matching key group
+        advance through the equal-key groups
+</code></pre></div>
+<p>If inputs are already ordered (e.g., via compatible indexes), the join can be close to linear. If they need sorting, the sort cost is often approximately O(n log n), plus memory and possible disk spill.</p>
+<p><strong>Best fit:</strong> large inputs already ordered, useful indexes, or workloads where the ordering is also needed for downstream operations.</p>
+<p><strong>Danger:</strong> paying for two expensive sorts when a hash join would be cheaper. Duplicate join keys can produce large groups and large output.</p>
+<h3 id="quick-comparison">Quick comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Core work</th>
+<th>Usually attractive when</th>
+<th>Main risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nested loop</td>
+<td>Outer rows × inner lookups</td>
+<td>Outer side is small; inner index is selective</td>
+<td>Repeated probes become enormous</td>
+</tr>
+<tr>
+<td>Hash join</td>
+<td>Build hash + scan/probe</td>
+<td>Large equi-join inputs</td>
+<td>Memory pressure, spill, skew</td>
+</tr>
+<tr>
+<td>Merge join</td>
+<td>Sort + linear merge</td>
+<td>Inputs ordered or sorting reused</td>
+<td>Sort cost and spill</td>
+</tr>
+</tbody>
+</table>
+<p>These are tendencies, not rigid rules. Optimizers also consider filters, output size, available indexes, memory, parallelism, and downstream operators.</p>
+<h2 id="5-join-order-why-the-intermediate-result-matters">5. Join order: why the intermediate result matters</h2>
+<p>For three tables, these plans can all be logically valid:</p>
+<p><code>(A JOIN B) JOIN C</code>, <code>(A JOIN C) JOIN B</code>, <code>(B JOIN C) JOIN A</code></p>
+<p>But the first join's output may be tiny or enormous. If joining two tables produces 50 rows, joining those to a large table is different from producing 100 million rows first.</p>
+<p>The number of possible join orders grows rapidly with table count. Optimizers use search strategies and pruning; some systems switch to heuristics when exhaustive search becomes too expensive.</p>
+<p><strong>Rule of thumb:</strong> filter early <em>when semantics permit</em>, and avoid producing a huge intermediate result. However, a predicate cannot always be pushed below an outer join without changing results. The optimizer must preserve SQL semantics, including null extension, grouping, and subquery behavior.</p>
+<h2 id="6-reading-an-explain-plan">6. Reading an EXPLAIN plan</h2>
+<p>In PostgreSQL:</p>
+<div class="highlight"><pre><span></span><code><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="k">VERBOSE</span><span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="p">...;</span>
+</code></pre></div>
+<ul>
+<li><strong>EXPLAIN</strong> shows the estimated plan without running the query.</li>
+<li><strong>ANALYZE</strong> executes it and reports actual row counts and timing. Use care: it really runs the statement, so for mutating statements, test safely.</li>
+<li><strong>BUFFERS</strong> reports buffer activity (hits/reads/writes) and helps distinguish CPU-heavy work from data access.</li>
+<li><strong>VERBOSE</strong> adds detail.</li>
+<li>JSON output is useful for tooling.</li>
+</ul>
+<p>Example plan shape:</p>
+<div class="highlight"><pre><span></span><code>Hash Join  (cost=... rows=500 width=...)
+  Hash Cond: (o.customer_id = c.id)
+  -&gt; Seq Scan on orders o  (cost=... rows=120000 width=...)
+       Filter: (status = 'paid')
+  -&gt; Hash
+       -&gt; Seq Scan on customers c  (cost=... rows=5000 width=...)
+            Filter: (tier = 'enterprise')
+</code></pre></div>
+<p>Read from the leaves upward:</p>
+<ol>
+<li>Which scans read the base tables?</li>
+<li>Which filters reduce rows, and how many rows remain?</li>
+<li>Which input is used to build the hash table?</li>
+<li>What does the join produce?</li>
+<li>What happens next (aggregate, sort, limit, etc.)?</li>
+</ol>
+<p><code>cost=startup..total</code> is an optimizer estimate in arbitrary cost units, not milliseconds. <code>rows</code> is estimated output cardinality; <code>width</code> is estimated average row width. Startup cost can matter when a parent stops early, e.g. with LIMIT.</p>
+<p>With <code>EXPLAIN ANALYZE</code>, compare estimates with actuals at each node. In PostgreSQL, actual row counts shown with <code>loops &gt; 1</code> are per-loop averages; multiply rows by loops to understand total tuple production approximately. Avoid adding node times together because parent timings include work from children.</p>
+<h2 id="7-worked-example-find-the-estimate-that-breaks-the-plan">7. Worked example: find the estimate that breaks the plan</h2>
+<p>Assume a commerce database:</p>
+<ul>
+<li><code>orders</code>: 20 million rows; columns include <code>customer_id</code>, <code>status</code>, <code>channel</code>, <code>created_at</code>, <code>amount</code>.</li>
+<li><code>customers</code>: 400,000 rows; columns include <code>id</code>, <code>tier</code>, <code>region</code>.</li>
+<li>Query: revenue from paid mobile orders for enterprise customers in the last 30 days, grouped by region.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">region</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">amount</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="n">o</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'paid'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'mobile'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">CURRENT_DATE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'30 days'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">tier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'enterprise'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">region</span><span class="p">;</span>
+</code></pre></div>
+<p>Imagine the plan estimates:</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th style="text-align: right;">Estimated rows</th>
+<th style="text-align: right;">Actual rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>orders filter</td>
+<td style="text-align: right;">18,000</td>
+<td style="text-align: right;">220,000</td>
+</tr>
+<tr>
+<td>enterprise customers</td>
+<td style="text-align: right;">12,000</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+<tr>
+<td>join</td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">190,000</td>
+</tr>
+</tbody>
+</table>
+<p>The join's estimate is off by roughly 27×. The optimizer may have assumed <code>status</code> and <code>channel</code> are independent, or it may have stale statistics about recent data. The final aggregate is then fed far more rows than the plan expected.</p>
+<p><strong>How to diagnose:</strong></p>
+<ol>
+<li>Find the first node where actual rows diverge significantly from estimated rows. Errors at the bottom propagate upward.</li>
+<li>Check whether table statistics are current: in PostgreSQL, inspect <code>pg_stat_all_tables</code> and consider <code>ANALYZE orders</code>.</li>
+<li>Check the relevant <code>pg_stats</code> values (MCVs, histogram, distinct counts).</li>
+<li>If same-table predicates are correlated, consider extended statistics:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">STATISTICS</span><span class="w"> </span><span class="n">orders_status_channel_stats</span>
+<span class="w">    </span><span class="p">(</span><span class="n">mcv</span><span class="p">,</span><span class="w"> </span><span class="n">dependencies</span><span class="p">)</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">channel</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="p">;</span>
+
+<span class="k">ANALYZE</span><span class="w"> </span><span class="n">orders</span><span class="p">;</span>
+</code></pre></div>
+<ol>
+<li>Re-run the query and compare the plan and measurements. Don't assume the estimate improves—verify.</li>
+<li>If the first mismatch is a join estimate rather than a base filter, investigate key uniqueness, value skew, nulls, and whether filters are being applied in the expected place.</li>
+</ol>
+<p>This is an illustrative example; exact plan shape and estimates depend on the engine, data distribution, indexes, version, and statistics.</p>
+<h2 id="8-a-practical-performance-debugging-workflow">8. A practical performance-debugging workflow</h2>
+<h3 id="step-1-reproduce-and-measure">Step 1 — Reproduce and measure</h3>
+<p>Capture the query, bind values, database version, schema, indexes, data volume, and runtime conditions. Compare p50/p95/p99 if the issue is production latency, not only a single execution.</p>
+<h3 id="step-2-obtain-the-plan">Step 2 — Obtain the plan</h3>
+<p>Use <code>EXPLAIN</code> first. Then use <code>EXPLAIN ANALYZE</code> in a safe environment or carefully on a read-only query. The latter adds measurement overhead and may warm caches.</p>
+<h3 id="step-3-locate-the-first-major-estimate-error">Step 3 — Locate the first major estimate error</h3>
+<p>A large estimate/actual mismatch is often more actionable than the slowest-looking node. A parent may simply inherit a bad estimate from a child.</p>
+<p>A useful rough ratio:</p>
+<div class="arithmatex">\[
+q = \frac{\max(\text{estimated rows},\text{actual rows})}
+         {\max(1,\min(\text{estimated rows},\text{actual rows}))}
+\]</div>
+<p>Large q signals an estimation problem. It is a diagnostic heuristic, not a universal threshold.</p>
+<h3 id="step-4-identify-the-physical-cost">Step 4 — Identify the physical cost</h3>
+<ul>
+<li>Repeated inner scans or index lookups? Inspect outer cardinality and loop count.</li>
+<li>Hash node with large memory/spill? Check build side, row width, memory budget, skew.</li>
+<li>Sort? Check whether an index or earlier ordering can avoid/reuse it.</li>
+<li>Large sequential scan? Is most of the table needed? Is the filter selective? Are partitions pruned?</li>
+<li>Huge join output? Verify the join predicate and key distribution. The database may be correctly producing a large result.</li>
+</ul>
+<h3 id="step-5-change-one-thing-at-a-time">Step 5 — Change one thing at a time</h3>
+<p>Possible fixes include refreshing statistics, adding targeted multi-column statistics, a better index, reducing row width, rewriting a predicate to be sargable, partition pruning, or correcting query logic. Indexing every column or forcing a join type can worsen writes and other queries.</p>
+<h3 id="step-6-verify-under-representative-conditions">Step 6 — Verify under representative conditions</h3>
+<p>Measure the new plan, actual rows, buffers, execution time, and resource use. Check warm and cold cache where relevant, concurrency, and parameter variation. Keep the change only if it improves the real workload without regressions.</p>
+<h2 id="9-indexes-and-join-algorithms-are-connected">9. Indexes and join algorithms are connected</h2>
+<p>Indexes influence the optimizer's alternatives, but index presence does not mean index use is always best.</p>
+<ul>
+<li>An index can make a nested-loop join economical when the outer side is small.</li>
+<li>A sequential scan plus hash join can be cheaper when most rows are needed.</li>
+<li>An index ordered by a join key can make merge join attractive or avoid a sort.</li>
+<li>A composite index's leading columns, selectivity, covering behavior, and correlation with physical order matter.</li>
+<li>An index adds write, storage, and maintenance cost; it should be justified by actual workload.</li>
+</ul>
+<p>Avoid treating <code>Seq Scan</code> as inherently bad. Scanning a large fraction of a table sequentially may be cheaper than random index lookups plus heap fetches.</p>
+<h2 id="10-trade-offs-and-limitations-of-cost-based-optimization">10. Trade-offs and limitations of cost-based optimization</h2>
+<ul>
+<li><strong>Estimated vs. actual:</strong> plans are selected using estimates; execution may differ because of skew, parameter values, cache state, concurrency, or resource contention.</li>
+<li><strong>Statistics freshness:</strong> frequent changes and data skew can make sampled statistics less representative.</li>
+<li><strong>Search space:</strong> more joins create more alternatives; optimizing planning time itself becomes a trade-off.</li>
+<li><strong>Memory assumptions:</strong> hash and sort nodes can spill when estimates/budgets are wrong.</li>
+<li><strong>Parameter sensitivity:</strong> one generic plan may be good for common values and poor for rare values.</li>
+<li><strong>Cost model portability:</strong> a cost unit is not a wall-clock unit and defaults may not reflect your hardware.</li>
+</ul>
+<h2 id="11-common-mistakes">11. Common mistakes</h2>
+<ol>
+<li><strong>“An index scan is always faster.”</strong> For high selectivity, random heap reads can be more expensive than a sequential scan.</li>
+<li><strong>Only inspect the root node.</strong> The root often hides where the first bad estimate appears.</li>
+<li><strong>Compare cost directly to milliseconds.</strong> Cost is an internal relative estimate.</li>
+<li><strong>Treat every row estimate mismatch as a missing index.</strong> It may be stale statistics, correlation, skew, or wrong query semantics.</li>
+<li><strong>Force join order/type too early.</strong> Hints or planner settings can become brittle as data changes.</li>
+<li><strong>Ignore loops.</strong> A small inner operation executed 100,000 times can dominate.</li>
+<li><strong>Ignore output cardinality.</strong> Sometimes the query is slow because it must produce millions of rows.</li>
+<li><strong>Run ANALYZE blindly.</strong> It can help when statistics are stale, but it is not a universal cure for complex correlations or cross-table estimates.</li>
+<li><strong>Use EXPLAIN ANALYZE casually on writes.</strong> It executes the statement; side effects are real unless handled safely.</li>
+</ol>
+<h2 id="12-interview-questions">12. Interview questions</h2>
+<ol>
+<li>Explain nested-loop, hash, and merge join. What data sizes or access paths favor each?</li>
+<li>Why can a nested-loop join be excellent with a small outer table and an index?</li>
+<li>What happens when a hash join's build table exceeds memory?</li>
+<li>Why can stale or inaccurate cardinality estimates produce a bad join order?</li>
+<li>Explain selectivity and cardinality. How do histograms and most-common-value statistics help?</li>
+<li>What is the independence assumption? Give a counterexample.</li>
+<li>Why might a sequential scan beat an index scan?</li>
+<li>What does <code>EXPLAIN ANALYZE</code> reveal that <code>EXPLAIN</code> doesn't?</li>
+<li>How would you investigate a query that suddenly became 20× slower after a data-growth event?</li>
+<li>What risks come from forcing a join algorithm or join order?</li>
+</ol>
+<h2 id="13-exercise">13. Exercise</h2>
+<p>Create two tables: <code>orders</code> with at least 1 million rows and <code>customers</code> with 100,000 rows. Generate skewed data so that a small number of customers account for a large fraction of orders, and <code>status</code> and <code>channel</code> are correlated.</p>
+<p>Write a query joining recent orders to customers and filtering by customer tier and order status.</p>
+<ol>
+<li>Capture <code>EXPLAIN</code> and <code>EXPLAIN ANALYZE</code>.</li>
+<li>Identify the first node with a large estimated-vs-actual row discrepancy.</li>
+<li>Compare a plan with a selective index on the inner join key against a plan using a hash join.</li>
+<li>Update statistics; if appropriate, create multi-column statistics on correlated columns and re-analyze.</li>
+<li>Compare actual runtime, rows, loops, buffer hits/reads, and any sort/hash spill information.</li>
+<li>Explain why your preferred plan changes (or doesn't) as the filter selectivity changes.</li>
+</ol>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL — Using EXPLAIN</a>: reading plan trees, costs, actual rows, buffers, and caveats.</li>
+<li><a href="https://www.postgresql.org/docs/current/planner-stats.html">PostgreSQL — Statistics Used by the Planner</a>: table/column statistics and extended statistics.</li>
+<li><a href="https://www.postgresql.org/docs/18/planner-optimizer.html">PostgreSQL — Planner/Optimizer</a>: plan alternatives, nested-loop/hash/merge join, and join-order search.</li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html">MySQL 8.4 — EXPLAIN Statement</a>: estimated vs. actual iterator rows, timing, loops, and TREE output.</li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/hash-joins.html">MySQL 8.0 — Hash Join Optimization</a>: when MySQL uses hash joins and how to inspect them.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
