@@ -16,13 +16,12 @@ Canonical deduplication log. Before preparing each lesson, check this tracker an
 | 2026-11-28 | LLD/HLD | Designing a Feature Flag Platform: Evaluation, Rollouts, and Safe Operations | [Lesson](system-design/2026-11-28-feature-flag-platform.md) |
 | 2026-11-29 | DBMS | Query Plans Under Pressure: Cardinality Estimation, Join Algorithms, and EXPLAIN ANALYZE | [Lesson](dbms/2026-11-29-query-plans-cardinality-join-algorithms.md) |
 | 2026-11-30 | ML/AI | Point-in-Time Features: Preventing Temporal Leakage and Training-Serving Skew | [Lesson](ml-ai/2026-11-30-point-in-time-features-training-serving-skew.md) |
-
 | 2026-12-01 | DSA | Sack (DSU on Tree): Subtree Frequency Queries in O(n log n) | [Lesson](dsa/2026-12-01-sack-dsu-on-tree-subtree-frequency-queries.md) |
 | 2026-12-02 | Distributed Systems | Transactional Outbox and CDC: Reliable Event Publication Without Dual Writes | [Lesson](distributed-systems/2026-12-02-transactional-outbox-cdc-reliable-events.md) |
 | 2026-12-03 | OS & Networking | TCP Flow Control, Zero Windows, and Application Backpressure | [Lesson](os-networking/2026-12-03-tcp-flow-control-zero-window-backpressure.md) |
 | 2026-12-04 | Software Engineering | Property-Based Testing: Generators, Invariants, and Shrinking | [Lesson](software-engineering/2026-12-04-property-based-testing-generators-invariants-shrinking.md) |
-
 | 2026-12-05 | LLD/HLD | Designing a Distributed Rate Limiter: Token Buckets, Global Quotas, and Failure Semantics | [Lesson](system-design/2026-12-05-distributed-rate-limiter-token-bucket-global-quotas.md) |
+| 2026-12-06 | DBMS | Write-Ahead Logging: Crash Recovery, Checkpoints, and Durability | [Lesson](dbms/2026-12-06-write-ahead-logging-crash-recovery-checkpoints.md) |
 
 ## Weekly rotation
 - Monday — ML/AI
