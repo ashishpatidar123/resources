@@ -23,6 +23,7 @@ Canonical deduplication log. Before preparing each lesson, check this tracker an
 | 2026-12-05 | LLD/HLD | Designing a Distributed Rate Limiter: Token Buckets, Global Quotas, and Failure Semantics | [Lesson](system-design/2026-12-05-distributed-rate-limiter-token-bucket-global-quotas.md) |
 | 2026-12-06 | DBMS | Write-Ahead Logging: Crash Recovery, Checkpoints, and Durability | [Lesson](dbms/2026-12-06-write-ahead-logging-crash-recovery-checkpoints.md) |
 | 2026-12-07 | ML/AI | Production Model Monitoring: Drift, Delayed Labels, and Actionable Alerts | [Lesson](ml-ai/2026-12-07-production-model-monitoring-drift-delayed-labels.md) |
+| 2026-12-09 | Distributed Systems | Anti-Entropy Replica Repair: Merkle Trees, Reconciliation, and Convergence | [Lesson](distributed-systems/2026-12-09-anti-entropy-replica-repair-merkle-trees.md) |
 
 ## Weekly rotation
 - Monday — ML/AI
