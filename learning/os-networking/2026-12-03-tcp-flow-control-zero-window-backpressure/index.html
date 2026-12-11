@@ -1,0 +1,1849 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TCP Flow Control, Zero Windows, and Application Backpressure - Resources</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tcp-flow-control-zero-windows-and-application-backpressure" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Resources" class="md-header__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Resources
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TCP Flow Control, Zero Windows, and Application Backpressure
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Resources" class="md-nav__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Resources
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Writing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/beyond-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DSA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/graph-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/rerooting-dp-on-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rerooting DP on Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/practice-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Practice Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode Solutions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LeetCode Solutions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/easy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Easy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/medium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Medium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DBMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/multi-level-indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Level Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/lsm-trees-vs-b-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B+ Trees vs LSM Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/mvcc-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/mvcc-and-snapshot-isolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC and Snapshot Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/postgresql-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/consistent-hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/distributed-rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Rate Limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/transactional-outbox-and-dual-write/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Consistency Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/message-broker-hardware-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Broker Hardware Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS & Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS & Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware-mechanical-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Mechanical Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lock-free-concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lock-Free Concurrency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-11-26-tcp-listen-backlog-syn-queue-accept-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP Listen Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/system-design-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/requirements-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML & AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML & AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-ai/probability-calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topic-tracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic Tracker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-problem-a-fast-sender-can-overwhelm-a-slow-receiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The problem: a fast sender can overwhelm a slow receiver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-two-independent-limits-on-sending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The two independent limits on sending
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The two independent limits on sending">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#receive-window-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receive-window scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-what-happens-when-the-application-stops-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. What happens when the application stops reading?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. What happens when the application stops reading?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zero-window-probing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero-window probing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-worked-example-a-slow-consumer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Worked example: a slow consumer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-engineering-scenario-streaming-gateway-under-downstream-slowdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Engineering scenario: streaming gateway under downstream slowdown
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-linux-observability-and-practical-diagnosis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Linux observability and practical diagnosis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-silly-window-syndrome-and-small-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Silly Window Syndrome and small updates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-trade-offs-and-design-choices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Trade-offs and design choices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-common-pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Common pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-practical-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Practical exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tcp-flow-control-zero-windows-and-application-backpressure">TCP Flow Control, Zero Windows, and Application Backpressure</h1>
+<p><strong>Date:</strong> 2026-12-03<br />
+<strong>Domain:</strong> Operating Systems &amp; Computer Networks<br />
+<strong>Level:</strong> Intermediate–Advanced<br />
+<strong>Prerequisites:</strong> TCP sequence numbers and acknowledgements, sockets, basic Linux process and memory concepts</p>
+<h2 id="1-the-problem-a-fast-sender-can-overwhelm-a-slow-receiver">1. The problem: a fast sender can overwhelm a slow receiver</h2>
+<p>TCP provides a reliable ordered byte stream, but reliability alone does not protect a receiver whose application is temporarily unable to consume incoming bytes. A server may be CPU-bound, blocked on disk, paused by a garbage-collection cycle, or simply not calling <code>recv()</code> quickly enough. Bytes accumulate in the kernel receive queue. If the queue approaches its limit, the receiver must tell its peer to stop sending new data.</p>
+<p>That is <strong>receiver flow control</strong>. It is distinct from congestion control: flow control protects the endpoint; congestion control protects the network path.</p>
+<p>This lesson follows the data path from an application that stops reading, through the kernel receive buffer and advertised TCP window, to zero-window probes and recovery. It also explains how application-level backpressure should be designed so TCP is a safety mechanism rather than the only queue-management strategy.</p>
+<h2 id="2-the-two-independent-limits-on-sending">2. The two independent limits on sending</h2>
+<p>At a sender, the amount of new data that may be in flight is constrained by two windows:</p>
+<ul>
+<li><strong>Receive window (<code>rwnd</code>)</strong>: advertised by the peer; bounds data the receiver is prepared to buffer.</li>
+<li><strong>Congestion window (<code>cwnd</code>)</strong>: maintained by the sender's congestion-control algorithm; bounds data the network is believed able to carry.</li>
+</ul>
+<p>A useful approximation is:</p>
+<div class="highlight"><pre><span></span><code>usable in-flight allowance = min(rwnd, cwnd) - bytes_in_flight
+</code></pre></div>
+<p>The sender cannot send beyond either limit. A large <code>cwnd</code> does not override a small <code>rwnd</code>; a large <code>rwnd</code> does not override congestion control.</p>
+<p>The advertised receive window describes the receiver's currently available sequence-space capacity, not an application-level promise that data has already been processed. TCP acknowledges bytes as they are accepted by the receiving TCP implementation, not after business logic commits them.</p>
+<h3 id="receive-window-scaling">Receive-window scaling</h3>
+<p>The TCP header's 16-bit window field has a maximum unscaled value of 65,535 bytes. The Window Scale option, negotiated during the handshake, allows larger windows by applying a shift to the advertised value. This matters on high-bandwidth, high-round-trip-time paths, where the bandwidth-delay product can be much larger than 64 KiB.</p>
+<p>For example, a 1 Gbit/s path with a 40 ms RTT has a bandwidth-delay product of roughly 5 MB. A receive window much smaller than this can cap throughput even if the network and sender are otherwise capable.</p>
+<h2 id="3-what-happens-when-the-application-stops-reading">3. What happens when the application stops reading?</h2>
+<p>Consider a TCP server:</p>
+<ol>
+<li>The peer sends stream bytes.</li>
+<li>The local TCP stack validates sequence numbers and places payload in the socket receive queue.</li>
+<li>The application eventually calls <code>recv()</code>, copying or otherwise consuming available bytes.</li>
+<li>If the application stops reading, queued bytes accumulate.</li>
+<li>As available receive-buffer capacity falls, the kernel advertises a smaller receive window.</li>
+<li>If no usable capacity remains, it advertises a <strong>zero window</strong>.</li>
+</ol>
+<p>The sender then stops transmitting new data. Already in-flight bytes and acknowledgements still need normal protocol handling; zero window does not mean the connection has vanished.</p>
+<p>A zero window is therefore a form of transport-level backpressure. It is not inherently an error. A receiver can legitimately pause a sender while it drains its queue.</p>
+<h3 id="zero-window-probing">Zero-window probing</h3>
+<p>There is a subtle liveness problem: suppose the receiver advertises zero, then later the application reads data and space becomes available. What if the window-update ACK is lost? The sender might otherwise wait forever, believing the window remains closed.</p>
+<p>TCP solves this with <strong>zero-window probes</strong>. The sender periodically sends a probe (typically involving one byte of data or a retransmission) so the receiver responds with its current acknowledgement and window. RFC 9293 specifies probing and recommends increasing the interval between successive probes exponentially.</p>
+<p>A receiver may keep its advertised window closed for an extended period. As long as it continues acknowledging probes, the sender can keep the connection alive, subject to implementation resource policies and application timeouts.</p>
+<h2 id="4-worked-example-a-slow-consumer">4. Worked example: a slow consumer</h2>
+<p>Assume a receiver has 256 KiB of effective receive-buffer capacity available for this connection. Its application initially reads at 20 MiB/s while the sender produces at 30 MiB/s.</p>
+<p>The queue grows at approximately:</p>
+<div class="highlight"><pre><span></span><code>30 - 20 = 10 MiB/s
+</code></pre></div>
+<p>Ignoring protocol overhead and changing buffer limits, 256 KiB fills in about:</p>
+<div class="highlight"><pre><span></span><code>0.25 MiB / 10 MiB/s = 0.025 seconds
+</code></pre></div>
+<p>The kernel's advertised window contracts as the queue fills and may reach zero. The sender pauses new data. Later, the application drains 128 KiB. The receiver can advertise newly available capacity; the sender resumes within both its receive-window and congestion-window limits.</p>
+<p>This example illustrates an important distinction: TCP can prevent unbounded delivery into this socket, but it does not remove the backlog from the sender's application, a proxy queue, or an upstream message broker. Backpressure must propagate through the whole system if memory is to remain bounded end to end.</p>
+<h2 id="5-engineering-scenario-streaming-gateway-under-downstream-slowdown">5. Engineering scenario: streaming gateway under downstream slowdown</h2>
+<p>Imagine an API gateway streaming a large response from an upstream service to a mobile client. The mobile connection becomes slow. The gateway's downstream socket send buffer fills, so its writes block or return partial progress. If the gateway continues eagerly reading upstream data into an unbounded userspace queue, TCP's downstream flow control merely moves the memory problem into the gateway process.</p>
+<p>A robust design:</p>
+<ol>
+<li>Use bounded per-connection buffers.</li>
+<li>When the downstream queue crosses a high-water mark, pause upstream reads.</li>
+<li>Resume upstream reads only after the queue falls below a low-water mark (hysteresis avoids rapid pause/resume oscillation).</li>
+<li>Propagate cancellation when the client disconnects.</li>
+<li>Set explicit request/stream deadlines and maximum buffered bytes.</li>
+<li>Measure queue depth, time spent backpressured, socket memory, and write-block duration.</li>
+</ol>
+<p>The kernel receive window protects each TCP receiver. Application-level pause/resume ensures the gateway does not replace a bounded kernel queue with an unbounded heap queue.</p>
+<h2 id="6-linux-observability-and-practical-diagnosis">6. Linux observability and practical diagnosis</h2>
+<p>Start with socket state and queue information:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tinm
+</code></pre></div>
+<p>Useful fields vary by kernel/iproute2 version, but inspect receive/send queue sizes, socket memory, retransmission information, RTT, and congestion state. For aggregate TCP counters:</p>
+<div class="highlight"><pre><span></span><code>nstat<span class="w"> </span>-az<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'TCPToZeroWindowAdv|TCPFromZeroWindowAdv|TCPWantZeroWindowAdv'</span>
+</code></pre></div>
+<p>Linux documents counters for transitions to and from zero receive window. These counters are system-wide, so correlate them with per-socket observations and workload timing.</p>
+<p>A packet capture can reveal advertised windows and zero-window probes:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>-nn<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>-w<span class="w"> </span>trace.pcap<span class="w"> </span><span class="s1">'tcp port 443'</span>
+</code></pre></div>
+<p>Open the capture in Wireshark and inspect the TCP window field, Window Scale negotiation, ACKs, and zero-window probe annotations. Capture only where authorized and account for TLS: payload may be encrypted, but TCP headers and timing remain observable.</p>
+<p>A useful diagnosis sequence:</p>
+<ul>
+<li>Is the receiver advertising a small or zero window?</li>
+<li>Is the receiving application reading slowly or blocked?</li>
+<li>Is the socket receive queue growing?</li>
+<li>Is the sender blocked by <code>rwnd</code> or by <code>cwnd</code>/loss?</li>
+<li>Is a proxy or application queue growing despite transport backpressure?</li>
+<li>Does the window reopen after the consumer resumes?</li>
+<li>Are probes acknowledged, or is the connection actually failing?</li>
+</ul>
+<p>Do not assume every low-throughput connection is congestion. A zero advertised receive window points to receiver capacity; loss, retransmissions, and a small congestion window point toward a different bottleneck.</p>
+<h2 id="7-silly-window-syndrome-and-small-updates">7. Silly Window Syndrome and small updates</h2>
+<p>If a receiver advertises tiny increments of free space, the sender may transmit very small segments. Header and per-packet processing overhead can dominate useful payload. This is known as <strong>Silly Window Syndrome (SWS)</strong>.</p>
+<p>TCP uses sender- and receiver-side avoidance algorithms to avoid inefficient tiny-window behavior. Nagle's algorithm is related but not identical: it limits sending small segments when unacknowledged data exists, whereas SWS avoidance controls small increments in the usable window. They solve complementary problems and can interact with latency-sensitive applications.</p>
+<p>Do not disable Nagle or alter socket settings reflexively. First establish whether small writes, delayed ACKs, tiny window updates, or application buffering are actually responsible for the observed latency.</p>
+<h2 id="8-trade-offs-and-design-choices">8. Trade-offs and design choices</h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Larger receive buffers</td>
+<td>Better throughput on high-BDP paths; absorbs bursts</td>
+<td>More kernel memory per connection; can hide slow consumers longer</td>
+</tr>
+<tr>
+<td>Smaller bounded application queues</td>
+<td>Predictable memory and earlier backpressure</td>
+<td>More frequent producer pauses; may reduce burst absorption</td>
+</tr>
+<tr>
+<td>High/low watermarks</td>
+<td>Avoids pause/resume thrashing</td>
+<td>Requires tuning and correct state transitions</td>
+</tr>
+<tr>
+<td>Read deadlines / idle timeouts</td>
+<td>Bounds resource occupancy</td>
+<td>Can terminate legitimately slow clients</td>
+</tr>
+<tr>
+<td>Drop or shed slow consumers</td>
+<td>Protects service capacity</td>
+<td>Data loss or client-visible failures</td>
+</tr>
+<tr>
+<td>Unbounded buffering</td>
+<td>Smooths temporary bursts</td>
+<td>Memory exhaustion and latency amplification</td>
+</tr>
+</tbody>
+</table>
+<p>Buffer sizing should account for connection count, RTT, bandwidth-delay product, and process/kernel memory budgets. Raising <code>SO_RCVBUF</code> globally is not a universal performance fix. Linux autotuning and per-socket behavior matter; verify actual values and kernel documentation for the deployed version.</p>
+<h2 id="9-common-pitfalls">9. Common pitfalls</h2>
+<ul>
+<li><strong>Confusing flow control with congestion control.</strong> <code>rwnd</code> protects receiver capacity; <code>cwnd</code> protects the network.</li>
+<li><strong>Treating zero window as a broken connection.</strong> It can be a normal, temporary pause.</li>
+<li><strong>Assuming TCP ACK means application processing.</strong> It means the TCP stack acknowledged sequence-space data, not that a database write or business operation completed.</li>
+<li><strong>Ignoring userspace queues.</strong> TCP backpressure cannot bound queues that the application continues to fill.</li>
+<li><strong>Increasing buffers without a memory budget.</strong> Per-socket buffers multiply across thousands of connections.</li>
+<li><strong>Using only aggregate counters.</strong> System-wide counters need per-socket and application correlation.</li>
+<li><strong>Setting arbitrary timeouts.</strong> Slow consumers, network stalls, and dead peers are different cases; use explicit service-level policy.</li>
+</ul>
+<h2 id="10-interview-questions">10. Interview questions</h2>
+<ol>
+<li>Explain the difference between <code>rwnd</code> and <code>cwnd</code>. Which one limits a sender when the receiver application stops reading?</li>
+<li>Why are zero-window probes necessary? What liveness issue do they address?</li>
+<li>Can a TCP sender continue sending data after receiving a zero window? Discuss in-flight data and probes.</li>
+<li>Why can increasing <code>SO_RCVBUF</code> improve throughput but worsen memory pressure?</li>
+<li>A service has low throughput, no meaningful packet loss, and repeated zero-window advertisements. Where would you investigate first?</li>
+<li>How would you propagate backpressure across a gateway, an upstream HTTP client, and a bounded worker queue?</li>
+<li>Compare Nagle's algorithm with Silly Window Syndrome avoidance.</li>
+</ol>
+<h2 id="11-practical-exercise">11. Practical exercise</h2>
+<p>Build a small TCP receiver and sender in C++ or Python.</p>
+<ul>
+<li>Receiver accepts one connection but intentionally sleeps between reads.</li>
+<li>Sender continuously writes numbered, fixed-size records.</li>
+<li>Run once with a fast reader and once with a deliberately slow reader.</li>
+<li>Observe <code>ss -tinm</code> and a packet capture. Identify receive-window contraction, zero-window advertisements, probes, and reopening.</li>
+<li>Add a bounded userspace queue and high/low watermarks to a proxy-like relay. Pause upstream reads at the high watermark and resume below the low watermark.</li>
+<li>Record peak userspace memory, socket memory, throughput, and tail latency.</li>
+</ul>
+<p><strong>Success criterion:</strong> demonstrate that slowing the consumer causes bounded upstream production rather than unbounded queue growth, and explain which behavior came from TCP versus your application.</p>
+<h2 id="12-references">12. References</h2>
+<ol>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9293.html">RFC 9293 — Transmission Control Protocol</a> — current TCP specification; see zero-window probing and SWS avoidance in §3.8.6.</li>
+<li><a href="https://man7.org/linux/man-pages/man7/tcp.7.html">Linux <code>tcp(7)</code> manual</a> — Linux TCP socket options and system behavior.</li>
+<li><a href="https://www.kernel.org/doc/html/latest/networking/snmp_counter.html">Linux kernel documentation: SNMP counters</a> — meanings of zero-window and related TCP counters.</li>
+<li><a href="https://blog.cloudflare.com/optimizing-tcp-for-high-throughput-and-low-latency/">Cloudflare: Optimizing TCP for high WAN throughput while preserving low latency</a> — practical discussion of receive buffers, window sizing, and Linux behavior.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7323.html">RFC 7323 — TCP Extensions for High Performance</a> — window scaling and timestamps for high-bandwidth paths.</li>
+</ol>
+<hr />
+<p><strong>Key takeaway:</strong> TCP receive-window flow control protects a receiver's kernel buffers, but resilient services also need bounded application queues and explicit backpressure propagation. Diagnose <code>rwnd</code> and <code>cwnd</code> separately, then follow the queue through every layer.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

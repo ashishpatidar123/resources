@@ -1,0 +1,2498 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Transactional Outbox and CDC: Reliable Event Publication Without Dual Writes - Resources</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#transactional-outbox-and-cdc-reliable-event-publication-without-dual-writes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Resources" class="md-header__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Resources
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Transactional Outbox and CDC: Reliable Event Publication Without Dual Writes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Resources" class="md-nav__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Resources
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Writing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/beyond-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DSA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/graph-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/rerooting-dp-on-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rerooting DP on Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/practice-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Practice Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode Solutions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LeetCode Solutions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/easy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Easy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/medium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Medium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DBMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/multi-level-indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Level Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/lsm-trees-vs-b-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B+ Trees vs LSM Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/mvcc-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/mvcc-and-snapshot-isolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC and Snapshot Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/postgresql-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../consistent-hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed-rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Rate Limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transactional-outbox-and-dual-write/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Consistency Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../message-broker-hardware-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Broker Hardware Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS & Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS & Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/hardware-mechanical-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Mechanical Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/lock-free-concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lock-Free Concurrency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/2026-11-26-tcp-listen-backlog-syn-queue-accept-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP Listen Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/system-design-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/requirements-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML & AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML & AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-ai/probability-calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topic-tracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic Tracker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-dual-write-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The dual-write problem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. The dual-write problem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-not-use-two-phase-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why not use two-phase commit?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-architecture-and-correctness-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Architecture and correctness boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-data-model-make-the-event-a-durable-fact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Data model: make the event a durable fact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-write-business-state-and-outbox-in-one-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Write business state and outbox in one transaction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Write business state and outbox in one transaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concurrency-and-aggregate-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrency and aggregate versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-relaying-events-polling-publisher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Relaying events: polling publisher
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Relaying events: polling publisher">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claim-a-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claim a batch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-unavoidable-duplicate-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The unavoidable duplicate window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polling-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Polling trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-relaying-events-change-data-capture-cdc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Relaying events: change data capture (CDC)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Relaying events: change data capture (CDC)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cdc-is-not-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CDC is not free
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polling-vs-cdc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Polling vs CDC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-consumer-idempotency-make-duplicates-harmless" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Consumer idempotency: make duplicates harmless
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ordering-what-is-actually-guaranteed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Ordering: what is actually guaranteed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-worked-failure-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Worked failure timeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-production-concerns-and-operational-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Production concerns and operational signals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Production concerns and operational signals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backpressure-and-retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backpressure and retries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retention-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retention and cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-and-schema-evolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security and schema evolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-what-the-outbox-does-not-solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. What the outbox does not solve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-common-pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Common pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-hands-on-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Hands-on exercise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Hands-on exercise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failure-injection-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure-injection tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#success-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Success criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key takeaway
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="transactional-outbox-and-cdc-reliable-event-publication-without-dual-writes">Transactional Outbox and CDC: Reliable Event Publication Without Dual Writes</h1>
+<p><strong>Date:</strong> 2026-12-02<br />
+<strong>Domain:</strong> Distributed Systems<br />
+<strong>Level:</strong> Intermediate–Advanced<br />
+<strong>Prerequisites:</strong> ACID transactions, message brokers, consumer offsets, idempotency<br />
+<strong>Estimated study time:</strong> 60–90 minutes</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end, you should be able to:</p>
+<ul>
+<li>Explain why writing to a database and publishing to a broker is an unsafe dual write.</li>
+<li>Design an outbox record that commits atomically with business state.</li>
+<li>Compare polling relays with change data capture (CDC) from the database log.</li>
+<li>Reason about duplicate delivery, ordering, retries, and consumer idempotency.</li>
+<li>Identify what the outbox guarantees—and what it does not guarantee.</li>
+</ul>
+<h2 id="1-the-dual-write-problem">1. The dual-write problem</h2>
+<p>Imagine an order service that must do two things when a customer places an order:</p>
+<ol>
+<li>Persist the order in its relational database.</li>
+<li>Publish <code>OrderPlaced</code> to a broker so inventory, payments, email, and analytics can react.</li>
+</ol>
+<p>The application might do this:</p>
+<div class="highlight"><pre><span></span><code>BEGIN
+  INSERT order
+COMMIT
+
+publish OrderPlaced to broker
+</code></pre></div>
+<p>There are two independent durable systems: the database and the broker. A local database transaction cannot atomically commit a broker publish unless both participate in a distributed transaction protocol.</p>
+<p>That creates two dangerous failure windows:</p>
+<table>
+<thead>
+<tr>
+<th>Failure point</th>
+<th>Database</th>
+<th>Broker</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DB commits, process crashes before publish</td>
+<td>Order exists</td>
+<td>No event</td>
+<td>Downstream systems never learn about the order</td>
+</tr>
+<tr>
+<td>Event publishes, DB transaction rolls back</td>
+<td>No order</td>
+<td>Event exists</td>
+<td>Downstream systems act on nonexistent state</td>
+</tr>
+<tr>
+<td>Broker accepts event, response is lost</td>
+<td>Order exists</td>
+<td>Event may exist</td>
+<td>Retry may publish a duplicate</td>
+</tr>
+</tbody>
+</table>
+<p>Reversing the order does not fix the problem. Publishing before the database commit merely changes which inconsistency is possible.</p>
+<h3 id="why-not-use-two-phase-commit">Why not use two-phase commit?</h3>
+<p>A distributed transaction (2PC) can coordinate participating transactional systems, but it requires compatible support and introduces coordinator coupling, blocking/recovery complexity, and operational cost. Many brokers and databases are not configured as one XA transaction domain. For ordinary service-to-broker integration, a local transaction plus durable intent is usually simpler.</p>
+<p>The core requirement is narrower:</p>
+<blockquote>
+<p>If the business transaction commits, the intent to publish its event must also commit. If the business transaction rolls back, no event intent may remain.</p>
+</blockquote>
+<p>The <strong>transactional outbox</strong> achieves this by writing the event into the same database transaction as the business change. A separate relay publishes committed outbox rows to the broker.</p>
+<h2 id="2-architecture-and-correctness-boundary">2. Architecture and correctness boundary</h2>
+<div class="highlight"><pre><span></span><code>                    Order Service
+                         |
+                         | one local DB transaction
+                         v
+                +--------------------+
+                |   Orders Database  |
+                |                    |
+                |  orders            |
+                |  outbox_events     |
+                +--------------------+
+                         |
+              +----------+-----------+
+              |                      |
+        Polling relay             CDC connector
+        (SQL polling)             (WAL/binlog)
+              |                      |
+              +----------+-----------+
+                         |
+                         v
+                   Message Broker
+                         |
+                  at-least-once
+                         |
+             +-----------+-----------+
+             |                       |
+        Inventory consumer      Payment consumer
+             |                       |
+       local transaction        local transaction
+       + inbox dedupe            + inbox dedupe
+</code></pre></div>
+<p>The database transaction is the first correctness boundary:</p>
+<ul>
+<li>Business state and the event record commit together.</li>
+<li>A rolled-back transaction exposes neither change to the relay.</li>
+<li>Once committed, the event intent survives an application process crash.</li>
+</ul>
+<p>The relay is a delivery mechanism, not the atomicity boundary. It can retry and publish more than once. Consumers must therefore be designed for duplicates.</p>
+<p>This separation is important:</p>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business state and event intent are atomic</td>
+<td>One database transaction</td>
+</tr>
+<tr>
+<td>Event eventually reaches the broker</td>
+<td>Durable relay with retries</td>
+</tr>
+<tr>
+<td>Duplicate messages do not repeat local effects</td>
+<td>Consumer idempotency / inbox</td>
+</tr>
+<tr>
+<td>Per-aggregate event order</td>
+<td>Aggregate sequence + relay/broker partition strategy</td>
+</tr>
+<tr>
+<td>Cross-service business workflow</td>
+<td>Saga or process manager, not the outbox alone</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-data-model-make-the-event-a-durable-fact">3. Data model: make the event a durable fact</h2>
+<p>A practical relational schema might be:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">outbox_events</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w">                </span><span class="n">UUID</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">aggregate_type</span><span class="w">    </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">aggregate_id</span><span class="w">      </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">aggregate_version</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">event_type</span><span class="w">        </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">schema_version</span><span class="w">    </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">payload</span><span class="w">           </span><span class="n">JSONB</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">occurred_at</span><span class="w">       </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w">        </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+
+<span class="w">    </span><span class="n">published_at</span><span class="w">      </span><span class="n">TIMESTAMPTZ</span><span class="p">,</span>
+<span class="w">    </span><span class="n">attempts</span><span class="w">          </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">next_attempt_at</span><span class="w">   </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">claimed_by</span><span class="w">        </span><span class="nb">TEXT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">claimed_token</span><span class="w">     </span><span class="n">UUID</span><span class="p">,</span>
+<span class="w">    </span><span class="n">claimed_until</span><span class="w">     </span><span class="n">TIMESTAMPTZ</span><span class="p">,</span>
+<span class="w">    </span><span class="n">last_error</span><span class="w">        </span><span class="nb">TEXT</span><span class="p">,</span>
+
+<span class="w">    </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">aggregate_type</span><span class="p">,</span><span class="w"> </span><span class="n">aggregate_id</span><span class="p">,</span><span class="w"> </span><span class="n">aggregate_version</span><span class="p">)</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">outbox_pending_idx</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">outbox_events</span><span class="w"> </span><span class="p">(</span><span class="n">next_attempt_at</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">published_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</code></pre></div>
+<p>The exact schema depends on whether you use polling or CDC. A CDC-oriented outbox can be append-only and omit polling-specific claim/status columns.</p>
+<p>Important fields:</p>
+<ul>
+<li><strong>id:</strong> globally unique event identity. Keep it stable across relay retries.</li>
+<li><strong>aggregate_type / aggregate_id:</strong> identify the entity whose state changed. The aggregate ID is often the broker message key.</li>
+<li><strong>aggregate_version:</strong> a monotonic sequence assigned by the aggregate update. It enables ordering checks and gap detection.</li>
+<li><strong>event_type:</strong> a stable semantic name such as <code>OrderPlaced</code>, not a database table name.</li>
+<li><strong>schema_version:</strong> version of the event payload contract.</li>
+<li><strong>payload:</strong> the integration event data. Include only what consumers need; do not dump entire database rows by default.</li>
+<li><strong>occurred_at:</strong> business-event time, distinct from relay publish time.</li>
+</ul>
+<p>The uniqueness constraint above assumes one emitted event per aggregate version. If a single state transition emits multiple events, use a separate per-aggregate event sequence or a composite key such as <code>(aggregate_type, aggregate_id, aggregate_version, event_index)</code>.</p>
+<p>Do not rely on wall-clock timestamps alone for strict ordering. Clocks can drift, and transaction timestamps do not necessarily express the logical order in which concurrent updates to one aggregate committed. Assign the version/sequence while updating the aggregate under the same concurrency control.</p>
+<h2 id="4-write-business-state-and-outbox-in-one-transaction">4. Write business state and outbox in one transaction</h2>
+<p>Suppose an order moves from <code>PENDING</code> to <code>PLACED</code>. Increment its version and create the corresponding event in one transaction.</p>
+<p>A PostgreSQL-style example:</p>
+<div class="highlight"><pre><span></span><code><span class="k">BEGIN</span><span class="p">;</span>
+
+<span class="k">WITH</span><span class="w"> </span><span class="n">updated</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">orders</span>
+<span class="w">       </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PLACED'</span><span class="p">,</span>
+<span class="w">           </span><span class="k">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">version</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">           </span><span class="n">updated_at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="w">     </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">order_id</span>
+<span class="w">       </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+<span class="w">     </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">version</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">total_amount</span>
+<span class="p">)</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">outbox_events</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">aggregate_type</span><span class="p">,</span>
+<span class="w">    </span><span class="n">aggregate_id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">aggregate_version</span><span class="p">,</span>
+<span class="w">    </span><span class="n">event_type</span><span class="p">,</span>
+<span class="w">    </span><span class="n">schema_version</span><span class="p">,</span>
+<span class="w">    </span><span class="n">payload</span><span class="p">,</span>
+<span class="w">    </span><span class="n">occurred_at</span>
+<span class="p">)</span>
+<span class="k">SELECT</span>
+<span class="w">    </span><span class="p">:</span><span class="n">event_id</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'Order'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">id</span><span class="p">::</span><span class="nb">text</span><span class="p">,</span>
+<span class="w">    </span><span class="k">version</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'OrderPlaced'</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">jsonb_build_object</span><span class="p">(</span>
+<span class="w">        </span><span class="s1">'orderId'</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'customerId'</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span>
+<span class="w">        </span><span class="s1">'totalAmount'</span><span class="p">,</span><span class="w"> </span><span class="n">total_amount</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">    </span><span class="n">now</span><span class="p">()</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">updated</span><span class="p">;</span>
+
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+<p>If the order update affects zero rows, the CTE returns no row and no event is inserted. If the outbox insert fails, the order update rolls back too.</p>
+<p>The application must not publish directly to the broker as a side effect inside this transaction. It records intent; the relay owns publication.</p>
+<h3 id="concurrency-and-aggregate-versions">Concurrency and aggregate versions</h3>
+<p>The aggregate version must be advanced atomically with the state transition. A row lock, optimistic compare-and-swap, or another database concurrency-control mechanism can serialize competing updates.</p>
+<p>For optimistic concurrency, the update can include an expected version:</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">orders</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">new_status</span><span class="p">,</span><span class="w"> </span><span class="k">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">version</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">expected_version</span><span class="p">;</span>
+</code></pre></div>
+<p>If no row is updated, reload/retry the command rather than inserting an event with a guessed version. The event sequence must describe committed aggregate transitions, not request arrival order.</p>
+<h2 id="5-relaying-events-polling-publisher">5. Relaying events: polling publisher</h2>
+<p>A polling relay periodically claims pending rows, publishes them, and records successful delivery.</p>
+<p>A naive implementation that does <code>SELECT pending</code>, publishes, then marks rows as published has a race: multiple relay instances may select the same row. A claim protocol coordinates workers.</p>
+<h3 id="claim-a-batch">Claim a batch</h3>
+<p>One PostgreSQL-style approach uses <code>FOR UPDATE SKIP LOCKED</code> to claim rows without making workers wait on one another:</p>
+<div class="highlight"><pre><span></span><code><span class="k">BEGIN</span><span class="p">;</span>
+
+<span class="k">WITH</span><span class="w"> </span><span class="n">candidates</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span>
+<span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">outbox_events</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">published_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<span class="w">      </span><span class="k">AND</span><span class="w"> </span><span class="n">next_attempt_at</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="w">      </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span><span class="n">claimed_until</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">claimed_until</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">now</span><span class="p">())</span>
+<span class="w">    </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span>
+<span class="w">    </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">SKIP</span><span class="w"> </span><span class="n">LOCKED</span>
+<span class="w">    </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">100</span>
+<span class="p">)</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">outbox_events</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">claimed_by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">worker_id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">claimed_token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gen_random_uuid</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">claimed_until</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'30 seconds'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">attempts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attempts</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">candidates</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span>
+<span class="n">RETURNING</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="o">*</span><span class="p">;</span>
+
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+<p>The worker publishes each claimed event outside the claim transaction. Holding database row locks while waiting on a network broker would keep transactions open and increase lock contention.</p>
+<p>After the broker acknowledges an event:</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">outbox_events</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">published_at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">claimed_by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">claimed_token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">claimed_until</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">last_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">NULL</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">event_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">claimed_by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">worker_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">claimed_token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">claim_token</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">published_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</code></pre></div>
+<p>The claim token prevents an old worker from changing the row after its claim expired and another worker reclaimed it.</p>
+<p>On failure, record a bounded error summary and set <code>next_attempt_at</code> using exponential backoff plus jitter. If a worker crashes, its claim expires and another worker can retry.</p>
+<h3 id="the-unavoidable-duplicate-window">The unavoidable duplicate window</h3>
+<p>Consider this sequence:</p>
+<ol>
+<li>Relay publishes event E.</li>
+<li>Broker commits E and acknowledges it.</li>
+<li>Relay crashes before setting <code>published_at</code>.</li>
+<li>Claim expires; another relay publishes E again.</li>
+</ol>
+<p>The database cannot know that the broker committed E if the acknowledgement/recording sequence was interrupted. This is why the outbox normally provides <strong>at-least-once publication</strong>, not exactly-once end-to-end effects.</p>
+<p>Use the same <code>event_id</code> on every retry. Never generate a new event ID for a relay attempt.</p>
+<h3 id="polling-trade-offs">Polling trade-offs</h3>
+<p>Advantages:
+- Works with many relational databases and brokers.
+- Easy to understand and operate at modest scale.
+- Allows explicit retry state, backoff, and manual replay.</p>
+<p>Costs:
+- Repeated queries and index maintenance.
+- Poll interval adds latency.
+- Status updates create write amplification.
+- Large backlogs require careful batch sizing and cleanup.
+- Multiple workers need a deliberate ordering strategy.</p>
+<h2 id="6-relaying-events-change-data-capture-cdc">6. Relaying events: change data capture (CDC)</h2>
+<p>Instead of polling the outbox table, a CDC connector can read committed database changes from the write-ahead log (WAL), binlog, or equivalent transaction log.</p>
+<p>For PostgreSQL, logical decoding exposes persistent table changes from WAL in a structured stream. Debezium can capture inserts into an outbox table and use its Outbox Event Router transformation to map columns into broker topic, key, headers, and payload.</p>
+<p>A typical flow:</p>
+<ol>
+<li>The service commits the business row and outbox row in one database transaction.</li>
+<li>The database records the transaction in its log.</li>
+<li>The CDC connector reads committed log changes.</li>
+<li>An outbox transformation emits a message with the event ID and aggregate ID.</li>
+<li>The broker routes messages with the same aggregate key to the same partition.</li>
+</ol>
+<p>A common outbox shape uses columns such as <code>id</code>, <code>aggregatetype</code>, <code>aggregateid</code>, <code>type</code>, and <code>payload</code>. The aggregate ID becomes the broker key, helping preserve order for one aggregate within a partition.</p>
+<h3 id="cdc-is-not-free">CDC is not free</h3>
+<p>CDC removes polling queries, but it introduces operational responsibilities:</p>
+<ul>
+<li>Monitor connector lag and restart/recovery behavior.</li>
+<li>Manage replication slots and retained WAL/binlog.</li>
+<li>Keep the connector's schema and table filters correct.</li>
+<li>Plan connector upgrades and failover.</li>
+<li>Ensure the connector has enough throughput to drain the log.</li>
+<li>Handle replay after a crash or checkpoint rollback.</li>
+</ul>
+<p>PostgreSQL logical replication slots can retain WAL while a consumer is behind or disconnected. A neglected slot can cause substantial disk growth. Monitor retained WAL bytes and slot activity, and drop unused slots deliberately.</p>
+<p>CDC also does not make consumers exactly-once. A connector can replay recent records after recovery; downstream handling must tolerate duplicates.</p>
+<h3 id="polling-vs-cdc">Polling vs CDC</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Polling relay</th>
+<th>CDC relay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>Outbox table queries</td>
+<td>Database transaction log</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Poll interval + publish time</td>
+<td>Often near-real-time, subject to connector lag</td>
+</tr>
+<tr>
+<td>DB load</td>
+<td>Queries, claims, status updates</td>
+<td>Log decoding and connector work</td>
+</tr>
+<tr>
+<td>Operational complexity</td>
+<td>Application relay fleet</td>
+<td>Connector, replication slots, log retention</td>
+</tr>
+<tr>
+<td>Retry control</td>
+<td>Explicit per-row state</td>
+<td>Connector offset/replay semantics</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Simpler systems, modest volume</td>
+<td>High-volume event streams, existing CDC platform</td>
+</tr>
+</tbody>
+</table>
+<p>Choose based on throughput, latency, database support, operational maturity, and recovery requirements—not because CDC sounds more advanced.</p>
+<h2 id="7-consumer-idempotency-make-duplicates-harmless">7. Consumer idempotency: make duplicates harmless</h2>
+<p>The consumer has its own dual-write problem: it receives a message, updates its database, and acknowledges the broker offset. If it commits the database update but crashes before acknowledging, the broker may redeliver the message.</p>
+<p>A common solution is an <strong>inbox</strong> (processed-message) table in the consumer's database:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">processed_events</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">consumer_name</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">event_id</span><span class="w"> </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">processed_at</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+<span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">consumer_name</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>Consumer transaction:</p>
+<div class="highlight"><pre><span></span><code><span class="k">BEGIN</span><span class="p">;</span>
+
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">processed_events</span><span class="w"> </span><span class="p">(</span><span class="n">consumer_name</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'inventory-projection'</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="n">event_id</span><span class="p">)</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">NOTHING</span>
+<span class="n">RETURNING</span><span class="w"> </span><span class="n">event_id</span><span class="p">;</span>
+
+<span class="c1">-- Only if INSERT returned a row:</span>
+<span class="c1">-- apply the local business/projection update here.</span>
+
+<span class="k">COMMIT</span><span class="p">;</span>
+
+<span class="c1">-- Acknowledge the broker message only after the DB commit.</span>
+</code></pre></div>
+<p>The inbox insert and business effect must be in the <strong>same local transaction</strong>. If the event was already processed, the insert returns no row and the consumer skips the effect, then acknowledges the duplicate.</p>
+<p>If the process crashes before commit, both inbox row and business update roll back. If it crashes after commit but before broker acknowledgement, the message is redelivered and the inbox detects it.</p>
+<p>This protects local database effects. It does not automatically make an external HTTP call, email, or payment idempotent. For an external side effect, use the provider's idempotency key if available, or create another local outbox and let a dedicated relay perform that integration.</p>
+<h2 id="8-ordering-what-is-actually-guaranteed">8. Ordering: what is actually guaranteed?</h2>
+<p>Ordering is often more subtle than delivery.</p>
+<p>Suppose order <code>O-42</code> produces:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Aggregate version</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7</td>
+<td>OrderPlaced</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>AddressChanged</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>OrderCancelled</td>
+</tr>
+</tbody>
+</table>
+<p>If version 9 is applied before version 8, a projection might end in an invalid state.</p>
+<p>A robust design uses several layers:</p>
+<ol>
+<li><strong>Assign a monotonic aggregate sequence</strong> inside the business transaction.</li>
+<li><strong>Use aggregate ID as the broker message key</strong> so events for that aggregate map to one partition in systems such as Kafka.</li>
+<li><strong>Publish in sequence order</strong> for each aggregate. A polling relay must not let parallel workers publish version 9 while version 8 is still pending.</li>
+<li><strong>Validate sequence at the consumer.</strong> Store the last applied sequence; detect duplicates, stale events, and gaps.</li>
+</ol>
+<p>Consumer logic:</p>
+<ul>
+<li><code>incoming_sequence == last_sequence + 1</code>: apply and advance.</li>
+<li><code>incoming_sequence &lt;= last_sequence</code>: duplicate/stale event; ignore if the contract guarantees sequence identity.</li>
+<li><code>incoming_sequence &gt; last_sequence + 1</code>: gap; pause/retry, buffer, or rebuild from an authoritative snapshot. Do not silently apply out of order unless the event semantics explicitly permit it.</li>
+</ul>
+<p>A partition preserves the order in which records arrive at that partition. It cannot repair an incorrect order introduced by a relay. Nor does it provide a total order across all aggregates or partitions.</p>
+<p>For polling relays, strict ordering can be achieved by serializing publication per aggregate or by claiming only the earliest unpublished sequence for each aggregate. This reduces parallelism. Many systems choose per-aggregate ordering rather than global ordering.</p>
+<h2 id="9-worked-failure-timeline">9. Worked failure timeline</h2>
+<p>A customer places order <code>O-42</code>. The order row advances to version 7 and <code>OrderPlaced</code> is inserted into the outbox in the same transaction.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Component</th>
+<th>Action</th>
+<th>Durable result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Order service</td>
+<td>Update order to PLACED, version 7</td>
+<td>Not committed yet</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Order service</td>
+<td>Insert event E-900, sequence 7</td>
+<td>Same open transaction</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Database</td>
+<td>Commit transaction</td>
+<td>Order and E-900 both durable</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Relay</td>
+<td>Read/claim E-900</td>
+<td>Claim stored</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Relay</td>
+<td>Publish E-900; broker acknowledges</td>
+<td>Event exists in broker</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Relay</td>
+<td>Crash before setting published_at</td>
+<td>Outbox still appears pending</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Relay restart</td>
+<td>Claim and publish E-900 again</td>
+<td>Broker may now contain duplicate</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Inventory consumer</td>
+<td>Insert E-900 into inbox and reserve stock</td>
+<td>One local effect commits</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Inventory consumer</td>
+<td>Redelivery of E-900</td>
+<td>Inbox conflict; no second reservation</td>
+</tr>
+</tbody>
+</table>
+<p>The duplicate is expected. The invariant is not “the broker receives one physical copy”; it is “a committed business transition has a durable event intent, and duplicate delivery does not repeat the consumer's protected effect.”</p>
+<h2 id="10-production-concerns-and-operational-signals">10. Production concerns and operational signals</h2>
+<h3 id="backpressure-and-retries">Backpressure and retries</h3>
+<ul>
+<li>Use bounded batches and bounded in-flight publishes.</li>
+<li>Apply exponential backoff with jitter to transient failures.</li>
+<li>Set a maximum retry policy only with a durable recovery path; do not silently discard an event after N attempts.</li>
+<li>Quarantine poison events with their original ID and payload, alert an owner, and support audited replay.</li>
+<li>Avoid allowing one failing aggregate to block unrelated aggregates unless strict global ordering is required.</li>
+</ul>
+<h3 id="retention-and-cleanup">Retention and cleanup</h3>
+<p>Outbox rows and inbox dedupe records grow continuously. Define:
+- How long published outbox rows remain available for audit/replay.
+- How long consumer inbox IDs must be retained to cover the maximum replay horizon.
+- Whether archival is needed before deletion.
+- How manual replay interacts with already processed IDs.</p>
+<p>Deleting inbox records too early can make an old replay apply the same effect again. Retention is part of the idempotency contract.</p>
+<h3 id="observability">Observability</h3>
+<p>Track at least:</p>
+<ul>
+<li>Oldest unpublished event age (often more useful than row count alone).</li>
+<li>Outbox backlog size and publish rate.</li>
+<li>Publish latency and retry count by error class.</li>
+<li>Expired claims and relay crash/restart count.</li>
+<li>CDC connector lag and retained WAL/binlog volume.</li>
+<li>Consumer duplicate rate, inbox conflicts, and sequence gaps.</li>
+<li>Dead-letter/quarantine count and age.</li>
+</ul>
+<p>Alert on <strong>age and progress</strong>, not only queue depth. A small backlog containing one event that has been stuck for hours may be more serious than a large backlog draining quickly.</p>
+<h3 id="security-and-schema-evolution">Security and schema evolution</h3>
+<p>Events are durable copies of data. Minimize personal or sensitive fields, apply access controls and retention, and consider encryption requirements. Do not treat an internal event payload as an excuse to bypass authorization in consumers.</p>
+<p>Version event contracts deliberately. Prefer additive changes, document defaults, and make consumers tolerate unknown fields where possible. An event schema is a long-lived integration contract, not a transient implementation detail.</p>
+<h2 id="11-what-the-outbox-does-not-solve">11. What the outbox does not solve</h2>
+<ul>
+<li><strong>Cross-service atomicity:</strong> it does not atomically update inventory, payment, and order databases. Use a saga/process manager with compensating actions for multi-service workflows.</li>
+<li><strong>Exactly-once business effects:</strong> it does not remove the need for idempotency at each consumer and external side-effect boundary.</li>
+<li><strong>Eventual delivery under permanent failure:</strong> it provides durable intent; delivery still depends on a functioning relay, broker, credentials, and recovery process.</li>
+<li><strong>Correct domain semantics:</strong> it cannot decide which event should be emitted or whether the payload represents a valid business fact.</li>
+<li><strong>Ordering by itself:</strong> use aggregate sequences and a compatible relay/partition/consumer design.</li>
+<li><strong>Automatic schema compatibility:</strong> event contracts still need evolution and consumer testing.</li>
+</ul>
+<p>The outbox is also not the same as event sourcing. In an outbox design, ordinary business tables remain the source of truth and integration events are published alongside state changes. In event sourcing, the event log itself is the primary source of truth from which state is derived.</p>
+<h2 id="12-common-pitfalls">12. Common pitfalls</h2>
+<ol>
+<li><strong>Publishing after commit without an outbox.</strong> A crash between commit and publish loses the event.</li>
+<li><strong>Publishing before commit.</strong> A rollback can leave a phantom event.</li>
+<li><strong>Marking published before broker acknowledgement.</strong> A crash can permanently lose delivery.</li>
+<li><strong>Assuming broker acknowledgement plus DB status update is atomic.</strong> It is not; expect duplicates in the gap.</li>
+<li><strong>Generating a new event ID on retry.</strong> Consumers cannot reliably deduplicate attempts of the same logical event.</li>
+<li><strong>Doing inbox insert and business update in separate transactions.</strong> A crash can record “processed” without applying the effect, or apply the effect without recording it.</li>
+<li><strong>Using timestamps as the only ordering key.</strong> Use aggregate-scoped monotonic versions/sequences.</li>
+<li><strong>Using <code>SKIP LOCKED</code> without an ordering policy.</strong> It improves worker concurrency but can allow later events to overtake earlier ones.</li>
+<li><strong>Ignoring CDC slot retention.</strong> A stalled logical slot can retain WAL and exhaust disk.</li>
+<li><strong>Deleting dedupe records too early.</strong> Replays can repeat effects after the inbox retention window expires.</li>
+<li><strong>Putting full database entities into every event.</strong> This leaks fields, couples consumers to storage shape, and makes schema evolution harder.</li>
+<li><strong>Calling the pattern a saga.</strong> The outbox reliably publishes local intent; a saga coordinates a multi-step business process across services.</li>
+</ol>
+<h2 id="13-interview-questions">13. Interview questions</h2>
+<ol>
+<li>Why is a database transaction followed by a broker publish not atomic?</li>
+<li>What exact guarantee does the transactional outbox provide?</li>
+<li>Why can an outbox relay publish duplicates even if it marks rows as published?</li>
+<li>Compare polling publishers and transaction-log tailing/CDC.</li>
+<li>How would you preserve event order for one aggregate while scaling relay workers?</li>
+<li>Why should the consumer inbox insert and business update share a transaction?</li>
+<li>What does Kafka's idempotent producer guarantee, and what does it not guarantee about a database consumer's side effects?</li>
+<li>What operational risk do PostgreSQL logical replication slots introduce?</li>
+<li>When would you use a saga in addition to an outbox?</li>
+<li>How would you replay a quarantined event safely after a bug fix?</li>
+</ol>
+<h2 id="14-hands-on-exercise">14. Hands-on exercise</h2>
+<p>Build a small order service with a relational database, a broker (Kafka, RabbitMQ, or a local queue abstraction), and two consumers.</p>
+<h3 id="requirements">Requirements</h3>
+<ol>
+<li><code>POST /orders</code> updates the order and inserts <code>OrderPlaced</code> in one transaction.</li>
+<li>A polling relay claims batches and publishes them with a stable event ID.</li>
+<li>A consumer uses an inbox table to reserve inventory exactly once at the local database-effect level.</li>
+<li>Events carry <code>aggregate_id</code> and <code>aggregate_version</code>.</li>
+<li>The consumer detects sequence gaps and does not silently apply version 9 before version 8.</li>
+</ol>
+<h3 id="failure-injection-tests">Failure-injection tests</h3>
+<ul>
+<li>Kill the API process immediately after database commit.</li>
+<li>Kill the relay after broker acknowledgement but before marking the row published.</li>
+<li>Make the broker unavailable for five minutes, then restore it.</li>
+<li>Deliver the same event twice to the consumer.</li>
+<li>Crash the consumer after its DB commit but before broker acknowledgement.</li>
+<li>Publish two events for one aggregate from concurrent service instances.</li>
+<li>Pause the CDC connector long enough to create measurable replication lag.</li>
+</ul>
+<h3 id="success-criteria">Success criteria</h3>
+<ul>
+<li>A committed order always has a corresponding outbox event.</li>
+<li>A rolled-back order has no visible outbox event.</li>
+<li>Relay recovery eventually publishes pending events.</li>
+<li>Duplicate delivery does not duplicate the consumer's protected local effect.</li>
+<li>Per-aggregate sequence gaps are observable and handled explicitly.</li>
+<li>Retention and replay behavior are documented.</li>
+</ul>
+<p>Stretch goal: implement both a polling relay and a CDC relay, then compare publish latency, database load, recovery behavior, and operational failure modes.</p>
+<h2 id="15-references">15. References</h2>
+<ol>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS Prescriptive Guidance — Transactional outbox pattern</a> — dual-write failure modes, outbox implementation, duplicates, and ordering considerations.</li>
+<li><a href="https://microservices.io/patterns/data/transactional-outbox.html">Chris Richardson — Pattern: Transactional outbox</a> — concise pattern definition, polling publisher, transaction-log tailing, and relay failure cases.</li>
+<li><a href="https://debezium.io/documentation/reference/transformations/outbox-event-router.html">Debezium — Outbox Event Router</a> — practical outbox table shape, event ID, aggregate key, payload routing, and connector configuration.</li>
+<li><a href="https://www.postgresql.org/docs/18/logicaldecoding-explanation.html">PostgreSQL 18 — Logical Decoding Concepts</a> — WAL decoding, logical replication slots, replay after crash, and retained-WAL operational risks.</li>
+<li><a href="https://docs.confluent.io/kafka/design/delivery-semantics.html">Confluent — Kafka Message Delivery Guarantees</a> — at-most-once, at-least-once, Kafka transactions, and consumer offset/effect coordination.</li>
+</ol>
+<h2 id="key-takeaway">Key takeaway</h2>
+<p>The transactional outbox does not make two systems participate in one magical transaction. It moves the atomicity boundary to a place the service controls: <strong>commit business state and durable event intent together in one local database transaction</strong>. A relay then delivers at least once, while stable event IDs, consumer inboxes, and aggregate sequences make retries and replays safe.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

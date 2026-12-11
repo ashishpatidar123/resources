@@ -1,0 +1,2224 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Point-in-Time Features: Preventing Temporal Leakage and Training-Serving Skew - Resources</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#point-in-time-features-preventing-temporal-leakage-and-training-serving-skew" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Resources" class="md-header__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Resources
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Point-in-Time Features: Preventing Temporal Leakage and Training-Serving Skew
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Resources" class="md-nav__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Resources
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Writing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/beyond-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DSA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/graph-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/rerooting-dp-on-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rerooting DP on Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/practice-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Practice Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode Solutions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LeetCode Solutions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/easy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Easy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/medium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Medium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DBMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/multi-level-indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Level Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/lsm-trees-vs-b-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B+ Trees vs LSM Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/mvcc-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/mvcc-and-snapshot-isolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC and Snapshot Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dbms/postgresql-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/consistent-hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/distributed-rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Rate Limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/transactional-outbox-and-dual-write/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Consistency Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/message-broker-hardware-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Broker Hardware Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS & Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS & Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/hardware-mechanical-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Mechanical Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/lock-free-concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lock-Free Concurrency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/2026-11-26-tcp-listen-backlog-syn-queue-accept-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP Listen Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/system-design-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/requirements-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML & AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML & AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../probability-calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topic-tracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic Tracker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-model-is-only-as-honest-as-its-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The model is only as honest as its inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-timestamps-that-must-not-be-confused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The timestamps that must not be confused
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The timestamps that must not be confused">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feature-snapshots-need-timestamps-too" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature snapshots need timestamps too
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-point-in-time-pit-joins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Point-in-time (PIT) joins
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Point-in-time (PIT) joins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql-implementation-against-a-timestamped-feature-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL implementation against a timestamped feature history
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-leakage-safe-dataset-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Leakage-safe dataset construction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Leakage-safe dataset construction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-a-define-the-prediction-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step A — define the prediction contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-b-construct-labels-separately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step B — construct labels separately
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-c-reconstruct-features-as-of-prediction-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step C — reconstruct features as of prediction time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-d-split-according-to-the-deployment-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step D — split according to the deployment question
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-training-serving-skew-a-second-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Training-serving skew: a second problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-a-practical-architecture-offline-history-online-serving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. A practical architecture: offline history + online serving
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. A practical architecture: offline history + online serving">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#offline-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offline store
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#online-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online store
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feature-registry-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature registry / contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-worked-scenario-payment-fraud-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Worked scenario: payment fraud model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-make-consistency-observable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Make consistency observable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-tests-worth-automating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Tests worth automating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-common-pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Common pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="point-in-time-features-preventing-temporal-leakage-and-training-serving-skew">Point-in-Time Features: Preventing Temporal Leakage and Training-Serving Skew</h1>
+<p><strong>Date:</strong> 2026-11-30<br />
+<strong>Domain:</strong> ML/AI<br />
+<strong>Level:</strong> Intermediate → Advanced<br />
+<strong>Prerequisites:</strong> Feature engineering, supervised learning, SQL joins, basic batch/stream processing</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>Distinguish event time, availability time, prediction time, and label time.</li>
+<li>Build training examples that contain only information production could have known at prediction time.</li>
+<li>Implement an as-of join with a freshness limit.</li>
+<li>Explain how offline/online feature stores reduce—but do not automatically eliminate—training-serving skew.</li>
+<li>Design feature parity tests and production monitors.</li>
+</ul>
+<h2 id="1-the-model-is-only-as-honest-as-its-inputs">1. The model is only as honest as its inputs</h2>
+<p>A model is trained on a feature vector <span class="arithmatex">\(x\)</span> and a label <span class="arithmatex">\(y\)</span>. We evaluate it by simulating the prediction we intend to make in production. If the training pipeline accidentally gives the model information that would arrive later, we are evaluating a different task.</p>
+<p>This is <strong>temporal leakage</strong>: the feature table may be syntactically correct, the join may be valid SQL, and the metric may look excellent, but historical examples contain future knowledge.</p>
+<p>A common failure:</p>
+<ul>
+<li>At 10:00, the fraud service scores a payment.</li>
+<li>A chargeback arrives at 14:00, but its business event timestamp is 09:20.</li>
+<li>A historical training query run weeks later joins the chargeback by customer ID and event timestamp only.</li>
+<li>The 10:00 training row receives a feature that was not available to the production service until 14:00.</li>
+</ul>
+<p>The model can learn a signal unavailable at inference. This inflates offline metrics and makes decisions, thresholds, or rankings unreliable.</p>
+<p>Temporal correctness is a <strong>data contract</strong>, not a modeling trick.</p>
+<h2 id="2-the-timestamps-that-must-not-be-confused">2. The timestamps that must not be confused</h2>
+<table>
+<thead>
+<tr>
+<th>Timestamp</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>event_time</td>
+<td>When the business event happened</td>
+<td>Chargeback was filed at 09:20</td>
+</tr>
+<tr>
+<td>available_at</td>
+<td>When the system could actually use the record</td>
+<td>Ingested and published at 14:00</td>
+</tr>
+<tr>
+<td>prediction_time</td>
+<td>When the model would have made the prediction</td>
+<td>Payment scored at 10:00</td>
+</tr>
+<tr>
+<td>label_time / label_matured_at</td>
+<td>When the outcome became observable or sufficiently complete</td>
+<td>60-day fraud outcome finalized</td>
+</tr>
+</tbody>
+</table>
+<p>Systems may also have computed_at, materialized_at, or a feature-version timestamp. Keep these when they help establish when a value became usable.</p>
+<p><strong>The critical invariant:</strong></p>
+<blockquote>
+<p>A training feature may contain only facts whose business-time boundary and availability boundary satisfy the prediction-time contract.</p>
+</blockquote>
+<p>For a feature computed from events over a trailing window <span class="arithmatex">\(W\)</span>, a simplified definition is:</p>
+<div class="arithmatex">\[
+F(e,t)=g(\{r:\ entity(r)=e,\ t-W&lt;event\_time(r)\le t,\ available\_at(r)\le t\})
+\]</div>
+<p>The event-time filter answers <em>which events belong in the feature?</em> The availability-time filter answers <em>which of those events could the system have known?</em> They are different questions.</p>
+<h3 id="feature-snapshots-need-timestamps-too">Feature snapshots need timestamps too</h3>
+<p>A precomputed feature snapshot is not automatically safe just because its event_timestamp is in the past. If a corrected/backfilled snapshot was created after the prediction time, it may encode information unavailable then. Record when the feature was published/created, and use that timestamp when reconstructing historical examples.</p>
+<h2 id="3-point-in-time-pit-joins">3. Point-in-time (PIT) joins</h2>
+<p>For every training example with an entity and prediction timestamp, retrieve the most recent feature value that was:</p>
+<ol>
+<li>For the same entity and feature definition/version.</li>
+<li>Effective no later than the prediction timestamp.</li>
+<li>Available to the system no later than the prediction timestamp.</li>
+<li>Fresh enough for the feature's contract.</li>
+</ol>
+<p>An <strong>as-of join</strong> is not simply “join by ID.” It is a temporal lookup per training row.</p>
+<h3 id="example-history">Example history</h3>
+<p>Suppose a user has these chargebacks_30d feature snapshots:</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th style="text-align: right;">Feature value</th>
+<th>Event timestamp</th>
+<th>Available at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U42</td>
+<td style="text-align: right;">3</td>
+<td>08:00</td>
+<td>08:05</td>
+</tr>
+<tr>
+<td>U42</td>
+<td style="text-align: right;">5</td>
+<td>09:20</td>
+<td>14:00</td>
+</tr>
+</tbody>
+</table>
+<p>The model scores U42 at <strong>10:00</strong>.</p>
+<p>The second row describes events through 09:20, but it was not published until 14:00. At 10:00 the system could only use value <strong>3</strong>. A join that filters only event_timestamp &lt;= prediction_time selects 5 and leaks the future.</p>
+<p>At <strong>15:00</strong>, value 5 is eligible.</p>
+<p>The values in this example are cumulative snapshots. For event-based features, the exact event-time window and availability condition should be applied to the raw events or to snapshots whose semantics are well-defined.</p>
+<h3 id="sql-implementation-against-a-timestamped-feature-history">SQL implementation against a timestamped feature history</h3>
+<p>Assume training_examples contains one row per prediction opportunity, and feature_history contains versioned snapshots. In PostgreSQL, a LATERAL lookup makes the per-example as-of selection explicit:</p>
+<pre><code>SELECT
+    e.example_id,
+    e.user_id,
+    e.prediction_time,
+    f.chargebacks_30d
+FROM training_examples AS e
+LEFT JOIN LATERAL (
+    SELECT fh.chargebacks_30d
+    FROM feature_history AS fh
+    WHERE fh.user_id = e.user_id
+      AND fh.feature_name = 'chargebacks_30d'
+      AND fh.event_timestamp &lt;= e.prediction_time
+      AND fh.available_at &lt;= e.prediction_time
+      AND fh.event_timestamp &gt; e.prediction_time - INTERVAL '30 days'
+    ORDER BY fh.event_timestamp DESC, fh.available_at DESC
+    LIMIT 1
+) AS f ON TRUE;
+</code></pre>
+<p>Important details:</p>
+<ul>
+<li>The <strong>availability condition</strong> prevents delayed records from leaking into the example.</li>
+<li>The freshness boundary is relative to each example's prediction time, not the time the training job runs.</li>
+<li>If the feature is a windowed aggregate, its definition must specify the window's inclusivity, timezone, and aggregation semantics. A snapshot timestamp alone does not explain how the value was computed.</li>
+<li>If multiple records can represent the same effective time, use a deterministic tie-breaker and a version policy.</li>
+<li>If the feature is missing or too old, reproduce the serving-time missing/default behavior; don't silently invent a value.</li>
+</ul>
+<p>For Feast, historical retrieval performs a point-in-time join using each entity row's timestamp and feature-view TTL. Its documentation also describes filtering by created timestamp when you need to exclude feature values that were backfilled after the entity timestamp.</p>
+<h2 id="4-leakage-safe-dataset-construction">4. Leakage-safe dataset construction</h2>
+<p>A production-quality dataset builder should make prediction time explicit.</p>
+<h3 id="step-a-define-the-prediction-contract">Step A — define the prediction contract</h3>
+<p>For every example, write down:</p>
+<ul>
+<li>Entity keys (customer, device, account, etc.).</li>
+<li>Prediction timestamp and timezone.</li>
+<li>Feature windows and freshness limits.</li>
+<li>Label definition and outcome horizon.</li>
+<li>When the label is considered mature.</li>
+<li>Which records were available to production at the prediction timestamp.</li>
+</ul>
+<p>Example: “Predict whether a payment will be charged back within 60 days, using only signals published before authorization.”</p>
+<h3 id="step-b-construct-labels-separately">Step B — construct labels separately</h3>
+<p>Labels may naturally use information after prediction time. That is expected: the label is the future outcome we want to predict.</p>
+<p>But only train on examples whose label horizon is complete (or whose censoring/partial-label policy is explicit). Don't let label-generation tables leak their post-outcome fields into feature joins.</p>
+<h3 id="step-c-reconstruct-features-as-of-prediction-time">Step C — reconstruct features as of prediction time</h3>
+<p>Use timestamp-aware joins against immutable event history or versioned feature history. Do not use a current-state customer table to build all historical rows unless the table itself is a valid historical snapshot.</p>
+<h3 id="step-d-split-according-to-the-deployment-question">Step D — split according to the deployment question</h3>
+<p>For a model predicting future outcomes, prefer chronological validation:</p>
+<ul>
+<li>Train on earlier prediction times.</li>
+<li>Validate on later times.</li>
+<li>Test on the latest untouched period.</li>
+</ul>
+<p>For entity-heavy data, also consider group-aware splitting so the same customer/device doesn't appear in both train and test when deployment is expected to generalize to unseen entities.</p>
+<p>A random row split can leak temporal patterns, duplicated entities, or future population statistics even when no column directly contains the target.</p>
+<h2 id="5-training-serving-skew-a-second-problem">5. Training-serving skew: a second problem</h2>
+<p><strong>Training-serving skew</strong> means that the model receives different inputs, or their distributions differ for reasons unrelated to the intended deployment shift.</p>
+<table>
+<thead>
+<tr>
+<th>Skew</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logic skew</td>
+<td>Training uses SQL COUNT, serving uses Java aggregation with different boundary rules</td>
+</tr>
+<tr>
+<td>Time skew</td>
+<td>Offline features are fresh; online cache is updated hourly</td>
+</tr>
+<tr>
+<td>Availability skew</td>
+<td>Training includes late-arriving data that was not published at prediction time</td>
+</tr>
+<tr>
+<td>Schema/default skew</td>
+<td>Missing value is 0 in training but -1 or a different imputation in serving</td>
+</tr>
+<tr>
+<td>Transform skew</td>
+<td>One-hot vocabulary, scaler, normalization or timezone differs</td>
+</tr>
+<tr>
+<td>Feedback skew</td>
+<td>Model actions change which outcomes are observed, and the next training set reflects those actions</td>
+</tr>
+</tbody>
+</table>
+<p>This often causes silent degradation: requests still succeed, the model still returns a score, and no exception is thrown.</p>
+<h2 id="6-a-practical-architecture-offline-history-online-serving">6. A practical architecture: offline history + online serving</h2>
+<p>A feature store is one pattern for centralizing feature definitions and delivering them to both training and inference.</p>
+<pre><code>raw events / CDC
+      |
+validation + transforms
+      |
+versioned feature logic
+     /             \
+timestamped       materialization
+history (offline)      |
+     |            (online store)
+     |                 |
+PIT training joins   low-latency key lookup
+     |                 |
+  train model       inference request
+     \                 /
+      feature contract
+</code></pre>
+<h3 id="offline-store">Offline store</h3>
+<ul>
+<li>Holds historical feature values and timestamps for bulk training.</li>
+<li>Supports time-travel/as-of retrieval.</li>
+<li>Retains enough history to reproduce prior datasets.</li>
+<li>Stores feature definitions/version metadata and lineage.</li>
+</ul>
+<h3 id="online-store">Online store</h3>
+<ul>
+<li>Optimized for serving-time lookup, often a key-value interface.</li>
+<li>Typically holds the latest materialized value for each entity/feature.</li>
+<li>Has explicit freshness and missing-value behavior.</li>
+<li>May be eventually consistent with upstream event streams.</li>
+</ul>
+<h3 id="feature-registry-contract">Feature registry / contract</h3>
+<p>Each feature should document:</p>
+<ul>
+<li>Name, entity keys, type, units, and schema.</li>
+<li>Source and transformation definition.</li>
+<li>Event-time and availability-time semantics.</li>
+<li>Window, freshness/TTL, null/default policy.</li>
+<li>Version, owner, and compatibility/change policy.</li>
+</ul>
+<p>A feature store helps by providing shared definitions, historical retrieval, and materialization. It does <strong>not</strong> automatically make a feature causally valid, prevent every leakage source, or guarantee the online store has the same freshness as the training dataset. Those properties must be tested.</p>
+<h2 id="7-worked-scenario-payment-fraud-model">7. Worked scenario: payment fraud model</h2>
+<p>A payment is authorized at 10:00. The risk model uses customer_chargebacks_30d.</p>
+<p>Feature history:</p>
+<table>
+<thead>
+<tr>
+<th>Snapshot</th>
+<th style="text-align: right;">Chargebacks</th>
+<th>Event time</th>
+<th>Published</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">3</td>
+<td>08:00</td>
+<td>08:05</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">5</td>
+<td>09:20</td>
+<td>14:00</td>
+</tr>
+</tbody>
+</table>
+<p>At 10:00:</p>
+<ul>
+<li><strong>Naive event-time join:</strong> chooses B (5). This snapshot contains a chargeback event that occurred before 10:00, but the pipeline didn't publish it until 14:00.</li>
+<li><strong>Correct availability-aware join:</strong> chooses A (3). The 10:00 system had not yet received B.</li>
+<li><strong>At 15:00:</strong> B is eligible for a new prediction.</li>
+</ul>
+<p>If the model learns that 5 chargebacks strongly predict fraud, historical training may benefit from a feature that production could not use for that request. Offline validation may therefore overestimate real performance.</p>
+<p>The engineering fix is not “train a smaller model.” Reconstruct the information set correctly, regenerate the dataset, and rerun evaluation. Affected experiment reports should be marked invalid because they evaluated the wrong input contract.</p>
+<h2 id="8-make-consistency-observable">8. Make consistency observable</h2>
+<p>A useful production check compares <strong>the exact feature vector served</strong> with the offline pipeline's reconstruction for the same entity and timestamp.</p>
+<p>Log, subject to privacy policy:</p>
+<ul>
+<li>Request/example ID and prediction timestamp.</li>
+<li>Model version and feature-definition versions.</li>
+<li>Feature values or a privacy-safe representation/hash.</li>
+<li>Feature freshness, missingness, source, and materialization time.</li>
+</ul>
+<p>Then sample logged requests and reconstruct the features offline using PIT retrieval.</p>
+<p>Metrics to monitor:</p>
+<ul>
+<li>Per-feature mismatch rate (exact match for categorical; tolerance for numerical).</li>
+<li>Feature age / freshness percentiles.</li>
+<li>Missing/default rates.</li>
+<li>Schema and type violations.</li>
+<li>Distribution drift between training and serving.</li>
+<li>Mismatch by model version, feature version, source, region, or traffic segment.</li>
+<li>Label maturity, delayed-label rate, and eventual quality metrics.</li>
+</ul>
+<p>If parity fails, diagnose in layers: source availability, aggregation/window boundaries, transformation code, null/default behavior, versioning, and materialization delay.</p>
+<h2 id="9-tests-worth-automating">9. Tests worth automating</h2>
+<ol>
+<li><strong>Future-record exclusion:</strong> add a feature row with event time before prediction but availability time after prediction; assert it is excluded.</li>
+<li><strong>Boundary semantics:</strong> test exactly at the window start/end and timestamp precision (seconds, milliseconds).</li>
+<li><strong>Late-arrival replay:</strong> replay events with different arrival order; ensure historical features remain correct under the chosen availability policy.</li>
+<li><strong>Backfill test:</strong> a corrected historical value published today must not appear in yesterday's simulated prediction.</li>
+<li><strong>Parity test:</strong> same raw record through batch and online transforms must yield the same schema, value, default, and rounding.</li>
+<li><strong>Freshness test:</strong> an expired feature returns the same missing/fallback behavior used in production.</li>
+<li><strong>Reproducibility:</strong> given a dataset cutoff, source snapshots, feature definitions, and code version, rebuilding the dataset should produce the same rows.</li>
+</ol>
+<p>Golden fixtures with a few deliberately tricky timestamps are usually more valuable than a large random test that never exercises late data.</p>
+<h2 id="10-trade-offs">10. Trade-offs</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Benefits</th>
+<th>Costs / limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared transformation library</td>
+<td>Low infrastructure cost; good parity for stateless transforms</td>
+<td>Hard to share across languages; temporal data retrieval still needs a reliable contract</td>
+</tr>
+<tr>
+<td>Logged serving features</td>
+<td>Training can use exactly what production saw; direct parity evidence</td>
+<td>History begins only after logging; storage/privacy costs; logs can be sampled</td>
+</tr>
+<tr>
+<td>Offline + online feature store</td>
+<td>Reuse definitions, historical joins, centralized freshness/versioning</td>
+<td>Additional operational system; materialization lag; not every feature is online-ready</td>
+</tr>
+<tr>
+<td>Precompute features in batch</td>
+<td>Cheap, fast serving; simple operational path</td>
+<td>Stale data; complex incremental updates and backfills</td>
+</tr>
+<tr>
+<td>Compute features at request time</td>
+<td>Fresh and flexible</td>
+<td>Latency, dependency fan-out, load, and inconsistent failure handling</td>
+</tr>
+</tbody>
+</table>
+<p>For a small system, a versioned transformation package plus timestamped warehouse tables and serving logs may be enough. A feature store becomes attractive when many models/teams need shared feature definitions, historical retrieval, and low-latency access.</p>
+<h2 id="11-common-pitfalls">11. Common pitfalls</h2>
+<ul>
+<li><strong>Filtering on event time only:</strong> late-arriving data can leak into historical examples.</li>
+<li><strong>Using today's state table:</strong> every old row may receive the latest values.</li>
+<li><strong>Backfilling without availability semantics:</strong> a corrected value gets an old event timestamp and masquerades as historical knowledge.</li>
+<li><strong>Using label time as feature cutoff:</strong> features are accidentally computed after the prediction.</li>
+<li><strong>Confusing window length with TTL:</strong> a 30-day aggregate may have a different freshness contract from a 30-day raw-event window.</li>
+<li><strong>Mismatched defaults:</strong> training and serving treat missing/stale data differently.</li>
+<li><strong>Assuming a feature store guarantees correctness:</strong> incorrect timestamps or feature definitions can still leak.</li>
+<li><strong>Random validation for future prediction:</strong> future trends, entities, or duplicates may cross the split.</li>
+<li><strong>Ignoring materialization lag:</strong> online values are older than the values used for offline evaluation.</li>
+<li><strong>Changing a feature without versioning:</strong> the same name now has different semantics, invalidating reproducibility.</li>
+</ul>
+<h2 id="12-interview-questions">12. Interview questions</h2>
+<p><strong>1. Why is an event timestamp insufficient to prevent leakage?</strong><br />
+Because an event can happen before the prediction but arrive or be published afterward. The predictor can use only information available by the prediction time.</p>
+<p><strong>2. What does a point-in-time join return?</strong><br />
+For each entity/example timestamp, it retrieves the most recent eligible feature record whose effective time and availability time satisfy the prediction contract, with freshness limits and deterministic tie-breaking.</p>
+<p><strong>3. Why can a feature store still produce skew?</strong><br />
+The offline and online paths may have different materialization times, defaults, schemas, or transformations; the source timestamps may be wrong; or a feature can be inherently unavailable at inference. The store provides mechanisms, not correctness guarantees.</p>
+<p><strong>4. Should a label use future information?</strong><br />
+Yes—the label represents the outcome after prediction. But the features must be cut off at prediction time, and the label must have matured according to the outcome horizon before it is used for training.</p>
+<p><strong>5. How would you debug a high offline metric and poor production metric?</strong><br />
+Audit time cutoffs and feature availability; compare feature distributions and exact logged vectors; check preprocessing, freshness, defaults, model/version parity, label definitions, temporal split, and population drift. First prove the evaluated data matches the production contract.</p>
+<p><strong>6. What is the difference between data leakage and training-serving skew?</strong><br />
+Leakage is using information that should not be available for the prediction task, often future/target information. Skew is a broader mismatch between the training and serving inputs or handling; leakage can cause skew, but skew also includes stale values, schema differences, and transform bugs.</p>
+<h2 id="13-exercise">13. Exercise</h2>
+<p>Design a churn dataset for a subscription service. Predict cancellation within the next 30 days at each Monday 09:00 UTC.</p>
+<ol>
+<li>Define prediction_time, label_window, and label_matured_at.</li>
+<li>Create feature history for sessions_7d, support_tickets_30d, and payment_failures_90d, including both event and availability timestamps.</li>
+<li>Insert a late-arriving ticket that occurred Sunday but became available Monday at 12:00 UTC.</li>
+<li>Build the Monday 09:00 feature vector. Explain why the ticket is excluded.</li>
+<li>Build the Monday 13:00 vector and show how it changes.</li>
+<li>Write a PIT join with a TTL for each feature.</li>
+<li>Write a parity test comparing offline reconstruction with a logged online vector.</li>
+<li>Describe a temporal train/validation/test split and a monitoring dashboard for freshness, skew, missing values, and delayed labels.</li>
+</ol>
+<p><strong>Stretch:</strong> simulate a backfill that corrects the ticket's timestamp. Ensure the original Monday 09:00 dataset is still reproducible from the version/availability history.</p>
+<h2 id="takeaways">Takeaways</h2>
+<ul>
+<li>Feature correctness is about <strong>what was knowable</strong>, not just when an event occurred.</li>
+<li>A historical training row must be reconstructed at its prediction timestamp.</li>
+<li>Point-in-time joins need event/effective time, availability time, freshness, and deterministic version rules.</li>
+<li>Feature stores can unify training and serving paths, but their contracts and materialization behavior still need tests.</li>
+<li>Log real serving inputs and compare them with offline reconstruction to catch skew before it appears as model-quality regression.</li>
+</ul>
+<h2 id="references">References</h2>
+<ol>
+<li><a href="https://docs.feast.dev/getting-started/concepts/point-in-time-joins">Feast — Point-in-time joins</a> — historical feature retrieval, TTL semantics, and availability/created-time filtering.</li>
+<li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google — Rules of Machine Learning</a> — Rules 29, 31, 32, and 37 on serving-feature logging, changing tables, shared code, and skew measurement.</li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring">Google ML Crash Course — Production ML systems: Monitoring pipelines</a> — schema, engineered-feature tests, and training-serving skew checks.</li>
+<li><a href="https://www.tensorflow.org/tfx/guide/tft_bestpractices">TensorFlow Transform — Data preprocessing best practices</a> — reuse transformations and learned preprocessing state for training and serving.</li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls">scikit-learn — Common pitfalls and recommended practices</a> — leakage-safe preprocessing and pipelines.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

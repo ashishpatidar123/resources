@@ -1,0 +1,1875 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Write-Ahead Logging: Crash Recovery, Checkpoints, and Durability - Resources</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#write-ahead-logging-crash-recovery-checkpoints-and-durability" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Resources" class="md-header__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Resources
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Write-Ahead Logging: Crash Recovery, Checkpoints, and Durability
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Resources" class="md-nav__button md-logo" aria-label="Resources" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Resources
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Writing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../writing/beyond-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DSA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/graph-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/rerooting-dp-on-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rerooting DP on Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/practice-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Practice Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LeetCode Solutions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LeetCode Solutions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/easy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Easy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/medium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Medium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dsa/leetcode/hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DBMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-level-indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Level Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lsm-trees-vs-b-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B+ Trees vs LSM Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvcc-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvcc-and-snapshot-isolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC and Snapshot Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../postgresql-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/consistent-hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/distributed-rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Rate Limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/transactional-outbox-and-dual-write/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Consistency Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed-systems/message-broker-hardware-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Broker Hardware Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS & Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS & Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/hardware-mechanical-sympathy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Mechanical Sympathy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/lock-free-concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lock-Free Concurrency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../os-networking/2026-11-26-tcp-listen-backlog-syn-queue-accept-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP Listen Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/system-design-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/requirements-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML & AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML & AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-ai/probability-calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topic-tracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topic Tracker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-recovery-needs-a-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why recovery needs a log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-core-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Core concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-commit-protocol-and-a-worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Commit protocol and a worked example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-redo-undo-and-recovery-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Redo, undo, and recovery analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Redo, undo, and recovery analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#undo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Undo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-checkpoints-bounding-recovery-without-stopping-the-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Checkpoints: bounding recovery without stopping the database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-full-page-images-and-torn-page-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Full-page images and torn-page protection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-realistic-engineering-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Realistic engineering scenario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-wal-backups-and-point-in-time-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. WAL, backups, and point-in-time recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-trade-offs-and-failure-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Trade-offs and failure modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-practical-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Practical exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="write-ahead-logging-crash-recovery-checkpoints-and-durability">Write-Ahead Logging: Crash Recovery, Checkpoints, and Durability</h1>
+<ul>
+<li><strong>Date:</strong> 2026-12-06</li>
+<li><strong>Domain:</strong> DBMS</li>
+<li><strong>Level:</strong> Intermediate to advanced</li>
+<li><strong>Prerequisites:</strong> Transactions, buffer pools, pages, commit/rollback, durable storage</li>
+</ul>
+<h2 id="1-why-recovery-needs-a-log">1. Why recovery needs a log</h2>
+<p>A database usually modifies pages in memory and writes them to data files later. This is efficient: random page writes can be batched, reordered, and coalesced. But it creates a crash window.</p>
+<p>Suppose a transaction transfers ₹500 from account A to B. The database updates two buffer-pool pages, writes a commit response to the client, and the machine loses power before either data page reaches durable storage. If the commit was acknowledged but the changes disappear, durability is violated. If only one page reached storage, the database may expose an impossible half-transfer.</p>
+<p><strong>Write-ahead logging (WAL)</strong> separates the durable record of a change from the eventual placement of that change in its data page. The log is append-oriented and records enough information to recover database state after interruption.</p>
+<p>The key rule is not merely “write a log.” It is an ordering constraint:</p>
+<blockquote>
+<p>Before a dirty data page is allowed to reach durable storage, the log must already be durable through the log sequence number (LSN) describing that page update.</p>
+</blockquote>
+<p>A commit acknowledgment similarly requires the commit record—and all earlier log records on which it depends—to be durable according to the database's configured durability contract.</p>
+<h2 id="2-core-concepts">2. Core concepts</h2>
+<ul>
+<li><strong>WAL record:</strong> Encodes a logical or physical change, transaction metadata, or recovery control information.</li>
+<li><strong>LSN:</strong> A monotonically advancing position in the log. It identifies ordering, not wall-clock time.</li>
+<li><strong>Page LSN:</strong> The latest WAL LSN reflected in a particular data page.</li>
+<li><strong>Dirty page:</strong> A buffer-pool page changed in memory but not yet flushed to its data file.</li>
+<li><strong>Flush position:</strong> The greatest contiguous LSN known durable on storage.</li>
+<li><strong>Checkpoint:</strong> A recovery coordination point that records enough state to bound recovery work. It does not mean every transaction has just committed.</li>
+</ul>
+<p>The WAL rule for flushing page P is:</p>
+<p><code>durable_wal_lsn \ge page_lsn(P)</code></p>
+<p>A database must enforce this even when background writers flush pages asynchronously.</p>
+<h2 id="3-commit-protocol-and-a-worked-example">3. Commit protocol and a worked example</h2>
+<p>Consider transaction T42 updating page P7. The update creates WAL record LSN 1200 and sets P7's page LSN to 1200. T42 then appends a commit record at LSN 1240.</p>
+<p>A simplified sequence:</p>
+<ol>
+<li>Modify P7 in memory and append the update record at LSN 1200.</li>
+<li>Append the commit record at LSN 1240.</li>
+<li>Flush WAL through at least LSN 1240.</li>
+<li>Acknowledge COMMIT to the client.</li>
+<li>Flush P7 to the data file later; before doing so, WAL through 1200 must already be durable.</li>
+</ol>
+<p>The data page can lag behind the commit because recovery can redo the update. The log is the durable source of truth for changes not yet reflected in data files.</p>
+<table>
+<thead>
+<tr>
+<th>Crash point</th>
+<th>Expected recovery interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before update WAL is durable</td>
+<td>The update is not guaranteed; transaction cannot have been safely acknowledged</td>
+</tr>
+<tr>
+<td>After update record, before commit record</td>
+<td>T42 is incomplete; its effects must not become committed state</td>
+</tr>
+<tr>
+<td>After commit record is durable, before page flush</td>
+<td>T42 committed; redo restores its update</td>
+</tr>
+<tr>
+<td>After page flush</td>
+<td>Page already contains the update; recovery must avoid applying it twice incorrectly</td>
+</tr>
+</tbody>
+</table>
+<p>This is the essence of write-ahead logging: commit need not synchronously flush every modified table and index page.</p>
+<h2 id="4-redo-undo-and-recovery-analysis">4. Redo, undo, and recovery analysis</h2>
+<p>Recovery must distinguish committed work from incomplete work and account for pages that may or may not contain logged updates.</p>
+<p>A classic teaching model is ARIES (Algorithms for Recovery and Isolation Exploiting Semantics), which structures recovery into three phases:</p>
+<h3 id="analysis">Analysis</h3>
+<p>Starting from a checkpoint, scan forward through the log to reconstruct:
+- the <strong>transaction table</strong>: transactions active at the crash and their last LSNs;
+- the <strong>dirty page table (DPT)</strong>: pages that may contain changes not yet flushed, with each page's earliest relevant recovery LSN.</p>
+<p>The analysis phase determines what work might need redo and which transactions were incomplete.</p>
+<h3 id="redo">Redo</h3>
+<p>Repeat history from the smallest relevant recovery LSN. Redo is commonly described as repeating logged actions, including actions of transactions that were incomplete at crash time; undo will later remove loser effects.</p>
+<p>A page-level test avoids unnecessary work. If the page is already at or beyond the record's LSN, that record is already reflected. If not, the recovery manager may apply it. Real engines use page identifiers, page LSNs, record types, and DPT information to decide.</p>
+<h3 id="undo">Undo</h3>
+<p>Roll back transactions that had not committed. Undo proceeds backward through each loser's log chain, applying compensating changes. An <strong>undo log record</strong> (CLR) records the compensation and points to the next action to undo. CLRs are redo-only: if another crash occurs during recovery, the compensation itself can be repeated safely.</p>
+<p>This design makes recovery restartable. Recovery is not a magical one-shot procedure; a second crash during recovery must not corrupt the database further.</p>
+<blockquote>
+<p>PostgreSQL's implementation and terminology differ from a textbook ARIES description. PostgreSQL WAL is used for redo-based crash recovery; do not assume its internal recovery is a literal implementation of the ARIES three-phase algorithm.</p>
+</blockquote>
+<h2 id="5-checkpoints-bounding-recovery-without-stopping-the-database">5. Checkpoints: bounding recovery without stopping the database</h2>
+<p>Without checkpoints, recovery may need to scan a very long log from the beginning. A checkpoint records a known recovery position and relevant state so the engine can start closer to the crash.</p>
+<p>A checkpoint is not necessarily a moment when all transactions are finished. Databases can checkpoint while transactions remain active. Nor should a checkpoint be confused with a backup: it helps crash recovery on the same database storage but does not protect against losing the entire volume.</p>
+<p>Checkpoint policy balances two costs:</p>
+<ul>
+<li><strong>Frequent checkpoints:</strong> less WAL to scan after a crash, but more write I/O and potentially more full-page images.</li>
+<li><strong>Infrequent checkpoints:</strong> smoother write behavior in some workloads, but more WAL retained and potentially longer recovery.</li>
+</ul>
+<p>PostgreSQL spreads checkpoint writes over time using <code>checkpoint_completion_target</code>. Its documentation explains that checkpoint timing, WAL volume, and full-page writes interact; tuning one parameter in isolation is unsafe.</p>
+<h2 id="6-full-page-images-and-torn-page-protection">6. Full-page images and torn-page protection</h2>
+<p>A storage device or operating system may fail while a database page is being written. The disk can contain a mixture of old and new sectors: a <strong>torn page</strong>.</p>
+<p>One defense is to log a full-page image on the first modification of a page after a checkpoint. If a crash leaves the data page partially written, recovery can restore a known-good page image and then replay subsequent changes.</p>
+<p>This costs WAL bandwidth and storage. Compression, page size, checkpoint frequency, and workload locality affect the overhead. It also depends on storage honoring flush/barrier semantics; WAL cannot compensate for hardware that falsely reports durable writes.</p>
+<h2 id="7-realistic-engineering-scenario">7. Realistic engineering scenario</h2>
+<p>A payment service commits thousands of small transfers per second. Each transfer updates account rows and secondary indexes. Forcing every modified table and index page to disk before responding would create high-latency random I/O.</p>
+<p>With WAL:
+- updates append sequential log records;
+- group commit lets several transactions share a durable flush;
+- clients receive success only after the required commit records are durable;
+- background writing later persists dirty pages;
+- after a crash, recovery replays durable updates and removes incomplete transactions.</p>
+<p>Operationally, monitor WAL generation rate, flush latency, checkpoint duration, checkpoint write volume, archive lag, and recovery time. A growing WAL directory can indicate a stalled archiver or replication slot retaining old segments—not simply “too many commits.”</p>
+<h2 id="8-wal-backups-and-point-in-time-recovery">8. WAL, backups, and point-in-time recovery</h2>
+<p>Crash recovery uses WAL already available to the running database cluster. <strong>Point-in-time recovery (PITR)</strong> adds a base backup plus a continuous archive of WAL segments. Restore the base backup, replay archived WAL, and stop at a chosen recovery target such as a timestamp or named restore point.</p>
+<p>This can recover from accidental deletion or a bad deployment, provided the base backup and uninterrupted WAL range exist. A backup without the required WAL chain cannot reach the desired point. WAL archiving is not a substitute for testing restores.</p>
+<h2 id="9-trade-offs-and-failure-modes">9. Trade-offs and failure modes</h2>
+<table>
+<thead>
+<tr>
+<th>Design choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group commit</td>
+<td>Amortizes flush latency across transactions</td>
+<td>Adds a short batching delay</td>
+</tr>
+<tr>
+<td>Larger checkpoint interval</td>
+<td>Fewer checkpoint write bursts</td>
+<td>More recovery work and WAL retention</td>
+</tr>
+<tr>
+<td>Full-page images</td>
+<td>Repairs torn pages after crash</td>
+<td>More WAL bytes</td>
+</tr>
+<tr>
+<td>Synchronous commit durability</td>
+<td>Acknowledged commits survive the promised failure class</td>
+<td>Commit latency depends on durable flush</td>
+</tr>
+<tr>
+<td>Asynchronous commit</td>
+<td>Lower latency</td>
+<td>Recent acknowledged transactions may be lost on crash</td>
+</tr>
+<tr>
+<td>WAL archiving</td>
+<td>PITR and recovery after storage loss</td>
+<td>Archive capacity, monitoring, and restore complexity</td>
+</tr>
+</tbody>
+</table>
+<p>Common mistakes:
+1. Flushing a dirty page before flushing WAL through its page LSN.
+2. Acknowledging a commit before its commit record is durable while claiming strict durability.
+3. Treating a checkpoint as a backup or as “all transactions committed.”
+4. Deleting archived WAL before every dependent backup/standby has passed it.
+5. Assuming a successful <code>write()</code> means data reached nonvolatile media; durable flush semantics matter.
+6. Tuning checkpoints without measuring write amplification, WAL generation, and recovery objectives.
+7. Never rehearsing recovery from a real base backup and archived WAL chain.</p>
+<h2 id="10-interview-questions">10. Interview questions</h2>
+<ol>
+<li>Why can a database acknowledge COMMIT before flushing modified data pages?</li>
+<li>State the WAL rule for flushing a dirty page.</li>
+<li>What is the difference between a log sequence number and a transaction ID?</li>
+<li>Why does redo need page LSN checks?</li>
+<li>In ARIES, why is analysis separate from redo and undo?</li>
+<li>Why are compensation log records useful if recovery itself crashes?</li>
+<li>How do checkpoints trade runtime I/O against restart time?</li>
+<li>How does PITR differ from ordinary crash recovery?</li>
+<li>What can cause WAL disk usage to grow even when transaction throughput is low?</li>
+<li>What durability guarantee changes when asynchronous commit is enabled?</li>
+</ol>
+<h2 id="11-practical-exercise">11. Practical exercise</h2>
+<p>Build a small recovery simulator (Python or C++) with:
+- append-only records: <code>BEGIN</code>, <code>UPDATE(tx,page,old,new)</code>, <code>COMMIT</code>, <code>ABORT</code>;
+- an in-memory page map with a page LSN;
+- a durable-log boundary;
+- a simulated data-page flush that is rejected if its page LSN exceeds durable WAL;
+- crash injection after every operation.</p>
+<p>On restart, redo durable updates for committed transactions and undo updates belonging to incomplete transactions. Extend it so recovery can itself crash and resume. Test at least:
+- crash after update but before commit;
+- crash after durable commit but before page flush;
+- crash during a page flush;
+- crash during undo;
+- two transactions updating different pages and one shared page.</p>
+<p>Write down which records are durable at each crash point and explain why each final page value is correct.</p>
+<h2 id="12-references">12. References</h2>
+<ol>
+<li><a href="https://www.postgresql.org/docs/17/wal-intro.html">PostgreSQL 17 — Write-Ahead Logging</a> — WAL ordering, commit durability, and redo.</li>
+<li><a href="https://www.postgresql.org/docs/current/wal-configuration.html">PostgreSQL — WAL Configuration</a> — checkpoints, full-page writes, and tuning trade-offs.</li>
+<li><a href="https://www.postgresql.org/docs/current/continuous-archiving.html">PostgreSQL — Continuous Archiving and Point-in-Time Recovery</a> — base backups, WAL archives, and PITR.</li>
+<li><a href="https://www.postgresql.org/docs/current/runtime-config-wal.html">PostgreSQL — WAL Runtime Configuration</a> — recovery targets, archiving, and operational settings.</li>
+<li><a href="https://www.postgresql.org/docs/16/wal-internals.html">PostgreSQL — WAL Internals</a> — checkpoint and recovery internals.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
