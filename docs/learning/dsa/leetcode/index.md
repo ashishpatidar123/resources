@@ -2,13 +2,13 @@
 
 Browse the problem statements and C++ submissions synced from my [Coding-Questions-Solutions repository](https://github.com/ashishpatidar123/Coding-Questions-Solutions).
 
-**274 problems synced**
+**278 problems synced**
 
 | Difficulty | Count |
 |---|---:|
 | [Easy](easy.md) | 81 |
 | [Medium](medium.md) | 165 |
-| [Hard](hard.md) | 28 |
+| [Hard](hard.md) | 32 |
 
 ## All Problems
 
@@ -106,9 +106,11 @@ Browse the problem statements and C++ submissions synced from my [Coding-Questio
 | Hard | [84. Largest Rectangle In Histogram](problems/0084-largest-rectangle-in-histogram.md) |
 | Hard | [115. Distinct Subsequences](problems/0115-distinct-subsequences.md) |
 | Hard | [123. Best Time To Buy And Sell Stock Iii](problems/0123-best-time-to-buy-and-sell-stock-iii.md) |
+| Hard | [124. Binary Tree Maximum Path Sum](problems/0124-binary-tree-maximum-path-sum.md) |
 | Hard | [126. Word Ladder Ii](problems/0126-word-ladder-ii.md) |
 | Hard | [127. Word Ladder](problems/0127-word-ladder.md) |
 | Hard | [135. Candy](problems/0135-candy.md) |
+| Hard | [239. Sliding Window Maximum](problems/0239-sliding-window-maximum.md) |
 | Hard | [460. Lfu Cache](problems/0460-lfu-cache.md) |
 | Hard | [869. Similar String Groups](problems/0869-similar-string-groups.md) |
 | Hard | [877. Shortest Path Visiting All Nodes](problems/0877-shortest-path-visiting-all-nodes.md) |
@@ -118,7 +120,9 @@ Browse the problem statements and C++ submissions synced from my [Coding-Questio
 | Hard | [1034. Subarrays With K Different Integers](problems/1034-subarrays-with-k-different-integers.md) |
 | Hard | [1170. Shortest Common Supersequence ](problems/1170-shortest-common-supersequence-.md) |
 | Hard | [1300. Critical Connections In A Network](problems/1300-critical-connections-in-a-network.md) |
+| Hard | [1352. Maximum Profit In Job Scheduling](problems/1352-maximum-profit-in-job-scheduling.md) |
 | Hard | [1437. Minimum Insertion Steps To Make A String Palindrome](problems/1437-minimum-insertion-steps-to-make-a-string-palindrome.md) |
+| Hard | [2527. Count Subarrays With Fixed Bounds](problems/2527-count-subarrays-with-fixed-bounds.md) |
 | Hard | [2605. Count Anagrams](problems/2605-count-anagrams.md) |
 | Hard | [3454. Minimum Operations To Make Array Equal To Target](problems/3454-minimum-operations-to-make-array-equal-to-target.md) |
 | Hard | [4246. Maximum Subarray Sum After At Most K Swaps](problems/4246-maximum-subarray-sum-after-at-most-k-swaps.md) |
