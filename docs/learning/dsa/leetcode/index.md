@@ -2,12 +2,12 @@
 
 Browse the problem statements and C++ submissions synced from my [Coding-Questions-Solutions repository](https://github.com/ashishpatidar123/Coding-Questions-Solutions).
 
-**278 problems synced**
+**279 problems synced**
 
 | Difficulty | Count |
 |---|---:|
 | [Easy](easy.md) | 81 |
-| [Medium](medium.md) | 165 |
+| [Medium](medium.md) | 166 |
 | [Hard](hard.md) | 32 |
 
 ## All Problems
@@ -230,6 +230,7 @@ Browse the problem statements and C++ submissions synced from my [Coding-Questio
 | Medium | [739. Daily Temperatures](problems/0739-daily-temperatures.md) |
 | Medium | [744. Network Delay Time](problems/0744-network-delay-time.md) |
 | Medium | [801. Is Graph Bipartite](problems/0801-is-graph-bipartite.md) |
+| Medium | [803. Cheapest Flights Within K Stops](problems/0803-cheapest-flights-within-k-stops.md) |
 | Medium | [813. All Paths From Source To Target](problems/0813-all-paths-from-source-to-target.md) |
 | Medium | [820. Find Eventual Safe States](problems/0820-find-eventual-safe-states.md) |
 | Medium | [871. Keys And Rooms](problems/0871-keys-and-rooms.md) |
